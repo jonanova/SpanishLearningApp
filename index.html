@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>La radio de Carmen</title>
+<meta name="claude:search" content="A Spanish course told as a serial story about an old radio in Cádiz. Listen to each chapter, answer questions, discover one grammar pattern compared with German, Russian and English, repeat lines aloud, talk to a character by voice, and review word cards. Looks like a red bakelite radio on a yellow wall. Also: language trainer, graded reader, flashcards, speaking practice.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&family=Righteous&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#190c0a);--ink:light-dark(#2b110d,#ffeedd);--soft:light-dark(#6b4a42,#cfae9f);--wall:light-dark(#ffc23d,#47190f);--ledge:light-dark(#e89a1c,#2d0f09);--tint:light-dark(#fff0c9,#321610);--line:light-dark(#ecd3a4,#5a3026);--sea:light-dark(#00507a,#86cdf2);--onsea:light-dark(#fff,#08202e);--red:light-dark(#a3241b,#ff9383);--good:light-dark(#146138,#8fdcab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.key,.dial b{font-family:Righteous,"Nunito Sans",sans-serif;font-weight:400}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0}h2{font-size:clamp(26px,3.6vw,36px);line-height:1.1;margin:0 0 8px}h3{font-size:19px;margin:28px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.band{padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:auto}
+header{background:linear-gradient(var(--wall) 0 calc(100% - 46px),var(--ledge) 0);padding-block:26px 22px}
+.top{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:end;justify-content:space-between;margin-bottom:34px}.top p{margin:0}
+.radio{position:relative;background:linear-gradient(170deg,#c93a2b,#8d1b14 70%);border-radius:34px 34px 22px 22px;padding:22px;box-shadow:inset 0 3px 0 #ee7a66,inset 0 -8px 0 #64100b,0 16px 0 -6px #0003;color:#fff3e0}
+.radio::before{content:"";position:absolute;left:22%;right:22%;top:-20px;height:30px;border:9px solid #64100b;border-bottom:0;border-radius:18px 18px 0 0;z-index:0}
+.face{position:relative;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:18px}
+.grille{border-radius:18px;background:repeating-linear-gradient(0deg,#e7b65c 0 5px,#7a4312 5px 11px);box-shadow:inset 0 5px 10px #0007;min-height:150px}
+.win{background:linear-gradient(#fff6dc,#ffe2a0);color:#2b110d;border-radius:18px;box-shadow:inset 0 4px 9px #0005;padding:12px 8px 8px}
+.dial{display:flex;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#9b7440 transparent;border-top:2px solid #2b110d;background:repeating-linear-gradient(90deg,#2b110d 0 2px,transparent 2px 14px) 0 0/100% 9px no-repeat}
+.dial button{flex:1 0 108px;position:relative;border:0;background:none;padding:18px 6px 10px;text-align:center;font-size:14px;line-height:1.2;color:#2b110d}
+.dial b{display:block;font-size:27px}.dial [aria-current]::before{content:"";position:absolute;top:0;left:calc(50% - 2px);width:4px;height:100%;background:#d3200f;opacity:.28}.dial [aria-current]::after{content:"";position:absolute;top:0;left:calc(50% - 2px);width:4px;height:20px;background:#d3200f}
+.set{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 8px 4px;font-size:14px}.set label{display:flex;align-items:center;gap:8px}
+select{min-height:44px;border-radius:10px;border:1px solid #9b7440;background:#fffaf0;color:#2b110d;padding:0 8px;max-width:100%}
+.keys{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:18px}
+.key{border:0;border-radius:6px 6px 12px 12px;min-height:56px;background:linear-gradient(#fffaf0,#f0d9ae);color:#2b110d;box-shadow:0 6px 0 #5a0e09;padding:6px 2px}
+.key[aria-current]{transform:translateY(5px);box-shadow:0 1px 0 #5a0e09;background:#ffc23d}.key i{display:block;width:9px;height:9px;border-radius:9px;margin:0 auto 3px;background:#c9ae86}.key i.on{background:#d3200f;box-shadow:0 0 0 3px #d3200f44}
+#status{min-height:28px;padding-top:14px;font-weight:600;color:var(--red)}
+main{padding-block:0 60px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:40px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.b{min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid var(--sea);background:none;color:var(--sea);font-weight:800}.b.p{background:var(--sea);color:var(--onsea)}.b[disabled]{opacity:.5;cursor:default}.b.rec{background:#b3200f;border-color:#b3200f;color:#fff}
+.story{list-style:none;margin:0;padding:0}.story li>button{display:block;width:100%;text-align:start;border:0;background:none;padding:8px 10px;border-radius:10px;font-size:19px}.story li>button:hover{background:var(--tint)}.story .now>button{background:var(--wall)}
+.story small,.who{display:block;font-size:14px;font-weight:800;color:var(--red)}.more{padding:4px 10px 12px}
+.hide .es{filter:blur(7px)}
+.words{list-style:none;margin:0;padding:0}.words li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}.words li[hidden]{display:none}.words span{text-align:end;color:var(--soft)}
+.side,.box{background:var(--tint);border-radius:18px;padding:20px}.side{align-self:start}.side h3{margin-top:0}
+fieldset{border:0;padding:0;margin:0 0 24px}legend{font-weight:800;font-size:19px;padding:0;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:start;min-height:46px;margin:6px 0;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:none}.opt.ok{border:2px solid var(--good);font-weight:800}.opt.no{border:2px solid var(--red);text-decoration:line-through}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:18px 0}.ex div{background:var(--tint);border-radius:18px;padding:18px}.ex b{display:block;font-size:21px;line-height:1.25;margin-bottom:8px}.ex span{display:block}
+input,textarea{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:9px 12px}
+.big{font-size:clamp(24px,4vw,36px);line-height:1.3;font-weight:800;max-width:30ch;margin:8px 0}.miss{color:var(--red);text-decoration:underline wavy 2px}.hit{color:var(--good)}
+.w{border:0;border-bottom:2px dotted var(--soft);background:none;padding:6px 1px;font-size:inherit;font-weight:inherit;text-align:start;color:inherit}.w.hit{color:var(--good)}.w.miss{color:var(--red)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;margin:10px 0}.tiles button{min-height:46px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:18px}.tiles button:disabled{opacity:.25}.tiles.out button:disabled{opacity:1}.tiles.out{border-bottom:2px solid var(--line);padding-bottom:8px}
+.fb{border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--bg);border:2px solid var(--line)}.fb.ok{border-color:var(--good)}.fb.bad{border-color:var(--red)}.fb>:last-child{margin-bottom:0}progress{width:100%;max-width:420px;height:10px;accent-color:var(--sea)}.goals{padding-left:22px;margin:8px 0}.goals .ok{color:var(--good);font-weight:800}.tip{margin:6px 0}
+.chat{display:grid;gap:14px;max-width:820px}.m{max-width:88%;background:var(--tint);border-radius:4px 18px 18px;padding:14px 18px}.m.me{justify-self:end;background:var(--wall);border-radius:18px 4px 18px 18px}.m p{margin:0 0 6px}.fix{margin-top:10px;padding-top:10px;border-top:1px solid var(--soft)}
+.end{border-top:2px solid var(--line);margin-top:34px;padding-top:18px}.note{font-size:15px;color:var(--soft)}summary{cursor:pointer;min-height:32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:560px){.radio{padding:14px}.face{grid-template-columns:minmax(0,1fr)}.grille{min-height:44px}.keys{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 7px}}
+</style></head><body>
+<header class="band"><div class="in">
+<div class="top"><h1>La radio de Carmen</h1><p id="today"></p></div>
+<div class="radio"><div class="face"><div class="grille" aria-hidden="true"></div><div class="win">
+<nav class="dial" id="dial" aria-label="Chapters"></nav>
+<div class="set"><label for="mylvl">My level <select id="mylvl"></select></label><label for="variant">Spanish from <select id="variant"><option value="es-ES">Spain</option><option value="es-MX">Latin America</option></select></label>
+<label for="rate">Speed <select id="rate"><option value="0.7">Slow</option><option value="0.85">Relaxed</option><option value="1">Normal</option></select></label></div>
+</div></div><nav class="keys" id="keys" aria-label="Steps"></nav></div></div></header>
+<main class="band"><div class="in"><div id="status" role="status"></div><div id="panel"></div></div></main>
+<script id="data">
+const CHAPTERS=[
+{title:"La herencia",level:"A1",sum:"Nico, 30, from Hamburg, inherits his grandmother Carmen's flat in Cádiz. He meets the neighbour Alba. At eleven at night an old red radio turns itself on and a man asks for Carmen.",
+lines:[["","Nico tiene treinta años y vive en Hamburgo.","Nico is thirty years old and lives in Hamburg."],
+["","Un día recibe una carta de Cádiz, una ciudad en el sur de España.","One day he receives a letter from Cádiz, a city in the south of Spain."],
+["","Su abuela Carmen ya no está, pero le deja su piso.","His grandmother Carmen is gone, but she leaves him her flat."],
+["","Nico viaja a Cádiz con una maleta pequeña y muchas preguntas.","Nico travels to Cádiz with a small suitcase and many questions."],
+["","El piso es antiguo y tranquilo. Las ventanas dan al mar.","The flat is old and quiet. The windows look out on the sea."],
+["","En la puerta hay una mujer con una llave en la mano.","At the door there is a woman with a key in her hand."],
+["Alba","Hola, soy Alba, la vecina. Tú eres el nieto de Carmen, ¿verdad?","Hi, I'm Alba, the neighbour. You're Carmen's grandson, right?"],
+["Nico","Sí, me llamo Nico. Mi español no es muy bueno.","Yes, my name is Nico. My Spanish isn't very good."],
+["Alba","Tranquilo, te entiendo perfectamente. ¿Te gusta el piso?","Don't worry, I understand you perfectly. Do you like the flat?"],
+["Nico","Me gusta mucho. Y me gustan las ventanas.","I like it a lot. And I like the windows."],
+["","En el salón hay una radio vieja, grande y roja.","In the living room there is an old radio, big and red."],
+["Nico","¿Funciona?","Does it work?"],
+["Alba","Claro que funciona. Pero solo por la noche.","Of course it works. But only at night."],
+["","A las once de la noche, la radio se enciende sola.","At eleven at night, the radio turns on by itself."],
+["Julián","Buenas noches, Carmen. ¿Estás ahí?","Good evening, Carmen. Are you there?"]],
+words:[["la carta","letter"],["el piso","flat, apartment"],["la maleta","suitcase"],["la llave","key"],["la vecina","neighbour (f)"],["el nieto","grandson"],["funcionar","to work (machines)"],["encenderse","to turn on"]],
+quiz:[["¿Qué recibe Nico?",["Una carta","Una radio","Una foto"],0,"Un día recibe una carta de Cádiz."],["¿Quién es Alba?",["La abuela","La vecina","La hermana"],1,"Soy Alba, la vecina."],["¿Cómo es el piso?",["Nuevo y moderno","Pequeño y feo","Antiguo y tranquilo"],2,"El piso es antiguo y tranquilo."],["¿Cuándo se enciende la radio?",["Por la mañana","A las once de la noche","Al mediodía"],1,"A las once de la noche, la radio se enciende sola."]],
+find:{title:"Me gusta: the thing is the subject",text:"Look at Nico's answer: me gusta, then me gustan las ventanas. The verb follows the thing, not the person. English hides this, but your German and Russian already work this way.",
+rows:[["Me gusta el piso.","Mir gefällt die Wohnung.","Мне нравится квартира.","I like the flat."],["Me gustan las ventanas.","Mir gefallen die Fenster.","Мне нравятся окна.","I like the windows."],["A Nico le gusta Cádiz.","Nico gefällt Cádiz.","Нико нравится Кадис.","Nico likes Cádiz."]],
+warn:"Spanish keeps the small pronoun even when the person is named: a Nico le gusta.",
+cloze:[["A Alba ___ gusta la radio.","le","pronoun for her"],["Me ___ las ciudades antiguas.","gustan","several things"],["¿Te ___ el mar?","gusta","one thing"],["A nosotros ___ gusta viajar.","nos","pronoun for us"]]},
+talk:{who:"Alba",scene:"You have just moved in next door. Alba, the friendly neighbour, wants to get to know you.",open:"¡Hola! Soy Alba, tu vecina. ¿Cómo te llamas y de dónde eres?",en:"Hi! I'm Alba, your neighbour. What's your name and where are you from?"}},
+{title:"La voz",level:"A2",sum:"The voice on the radio belongs to an older man who talks to Carmen every night. Behind the radio Nico finds a photo of young Carmen at the lighthouse with a boy called Julián.",
+lines:[["","Nico está solo en el salón y está muy nervioso.","Nico is alone in the living room and is very nervous."],
+["","La voz de la radio es tranquila. Es la voz de un hombre mayor.","The voice on the radio is calm. It is the voice of an older man."],
+["Julián","Hoy el mar está gris y yo estoy un poco triste.","Today the sea is grey and I'm a little sad."],
+["Julián","Pero no pasa nada. Mañana es otro día.","But never mind. Tomorrow is another day."],
+["Julián","Buenas noches, Carmen. Hasta mañana.","Good night, Carmen. Until tomorrow."],
+["","La radio se apaga y la casa está otra vez en silencio.","The radio turns off and the house is silent again."],
+["","Por la mañana, Nico llama a la puerta de Alba.","In the morning, Nico knocks on Alba's door."],
+["Nico","Alba, hay un hombre en la radio. ¡Habla con mi abuela!","Alba, there's a man on the radio. He talks to my grandmother!"],
+["Alba","¿Estás seguro? Estás muy pálido. Siéntate, el café está listo.","Are you sure? You're very pale. Sit down, the coffee is ready."],
+["Nico","Estoy seguro. ¿Quién es?","I'm sure. Who is he?"],
+["Alba","No lo sé. Carmen era una mujer alegre, pero tenía un secreto.","I don't know. Carmen was a cheerful woman, but she had a secret."],
+["Nico","Mira, detrás de la radio hay una foto.","Look, there's a photo behind the radio."],
+["","En la foto, Carmen es joven. Está en la playa con un chico.","In the photo, Carmen is young. She is on the beach with a boy."],
+["Alba","Ese sitio está cerca de aquí. ¡Es el faro!","That place is near here. It's the lighthouse!"],
+["","Detrás de la foto hay un nombre: Julián.","On the back of the photo there is a name: Julián."]],
+words:[["la voz","voice"],["mayor","older, elderly"],["triste","sad"],["apagarse","to turn off"],["seguro","sure"],["listo","ready (with estar)"],["detrás de","behind"],["el faro","lighthouse"]],
+quiz:[["¿Cómo está Nico por la noche?",["Contento","Nervioso","Enfadado"],1,"Nico está solo en el salón y está muy nervioso."],["¿De quién es la voz?",["De un hombre mayor","De un niño","De Alba"],0,"Es la voz de un hombre mayor."],["¿Dónde está la foto?",["En la cocina","En la maleta","Detrás de la radio"],2,"Detrás de la radio hay una foto."],["¿Qué sitio es?",["El puerto","El faro","La estación"],1,"¡Es el faro!"]],
+find:{title:"Ser and estar: what it is, how it is now",text:"Carmen es joven, but Nico está nervioso. Ser says what someone or something is. Estar says the state it is in, or where it is. Russian makes a similar split with some long and short adjectives.",
+rows:[["El hombre es un enfermo crónico.","Der Mann ist chronisch krank.","Он больной.","He is a sick man."],["El hombre está enfermo.","Der Mann ist (gerade) krank.","Он болен.","He is ill."],["El faro está cerca.","Der Leuchtturm ist in der Nähe.","Маяк находится рядом.","The lighthouse is nearby."]],
+warn:"Some words change meaning: ser listo is to be clever, estar listo is to be ready. Ser aburrido is to be boring, estar aburrido is to be bored.",
+cloze:[["El café ___ listo.","está","ready now"],["Julián ___ un hombre mayor.","es","what he is"],["Nosotros ___ en la playa.","estamos","where we are"],["Hoy yo ___ un poco cansado.","estoy","how I am today"]]},
+talk:{who:"Alba",scene:"Alba pours you a coffee. The old photo lies on the table between you.",open:"Siéntate, el café está listo. Mira otra vez la foto. ¿A quién ves?",en:"Sit down, the coffee is ready. Look at the photo again. Who do you see?"}},
+{title:"El faro",level:"A2",sum:"A fisherman tells Nico and Alba that Julián worked at the lighthouse and Carmen sold bread. They loved each other, argued one night, and Carmen left for Germany. She came back years later but never climbed the lighthouse. There is still a light on.",
+lines:[["","Por la tarde, Nico y Alba fueron al faro.","In the afternoon, Nico and Alba went to the lighthouse."],
+["","Hacía viento y no había nadie en la playa.","It was windy and there was nobody on the beach."],
+["","Un pescador arreglaba su barca cuando Nico le enseñó la foto.","A fisherman was repairing his boat when Nico showed him the photo."],
+["Pescador","¡Claro que los conozco! Son Carmen y Julián.","Of course I know them! They're Carmen and Julián."],
+["Pescador","Julián trabajaba en el faro. Todos los días miraba el mar.","Julián worked at the lighthouse. Every day he watched the sea."],
+["Pescador","Carmen vendía pan y pasaba por aquí cada mañana.","Carmen sold bread and came by here every morning."],
+["Pescador","Un día, Julián la invitó a bailar, y ella dijo que sí.","One day Julián asked her to dance, and she said yes."],
+["Alba","¿Y qué pasó después?","And what happened then?"],
+["Pescador","Se querían mucho. Pero una noche discutieron.","They loved each other very much. But one night they argued."],
+["Pescador","Carmen se fue a Alemania. Volvió muchos años después, pero nunca subió al faro.","Carmen left for Germany. She came back many years later, but never went up to the lighthouse."],
+["Nico","¿Por qué discutieron?","Why did they argue?"],
+["Pescador","Eso solo lo sabía ella.","Only she knew that."],
+["","Nico miró hacia arriba. En el faro había una luz.","Nico looked up. In the lighthouse there was a light."]],
+words:[["el pescador","fisherman"],["arreglar","to repair"],["la barca","small boat"],["enseñar","to show; to teach"],["bailar","to dance"],["discutir","to argue"],["volver","to return"],["la luz","light"]],
+quiz:[["¿Qué tiempo hacía?",["Llovía","Hacía viento","Hacía mucho calor"],1,"Hacía viento y no había nadie en la playa."],["¿Dónde trabajaba Julián?",["En una panadería","En una barca","En el faro"],2,"Julián trabajaba en el faro."],["¿Adónde se fue Carmen?",["A Alemania","A Francia","A Madrid"],0,"Carmen se fue a Alemania."],["¿Qué vio Nico en el faro?",["A Julián","Una luz","Una foto"],1,"En el faro había una luz."]],
+find:{title:"Two past tenses: you know this from Russian",text:"Miraba el mar is the film running. La invitó a bailar is the event that happens in it. The choice is close to Russian imperfective and perfective, so ask which verb you would use there.",
+rows:[["Todos los días miraba el mar.","Jeden Tag schaute er aufs Meer.","Каждый день он смотрел на море.","Every day he watched the sea."],["Un día la invitó a bailar.","Eines Tages bat er sie zum Tanz.","Однажды он пригласил её танцевать.","One day he asked her to dance."],["Arreglaba la barca cuando llegó Nico.","Er reparierte das Boot, als Nico kam.","Он чинил лодку, когда пришёл Нико.","He was repairing the boat when Nico arrived."]],
+warn:"It is not a perfect match. A finished stretch of time takes the preterite even where Russian stays imperfective: vivió diez años en Alemania, он жил десять лет в Германии.",
+cloze:[["Cada mañana Carmen ___ (vender) pan.","vendía","a habit"],["Una noche ellos ___ (discutir).","discutieron","one event"],["Ayer yo ___ (hablar) con el pescador.","hablé","one event"],["Cuando era joven, Julián ___ (vivir) en el faro.","vivía","background"]]},
+talk:{who:"el pescador",scene:"The fisherman is in no hurry. He asks about your childhood and tells you about his.",open:"Siéntate aquí, al sol. Cuando eras niño, ¿dónde vivías?",en:"Sit here in the sun. When you were a child, where did you live?"}},
+{title:"La caja de metal",level:"A2",sum:"Nico finds an unsent letter from Carmen to Julián. She heard him every night on the radio but was afraid to answer. Alba says Nico must give it to him, or read it over the radio.",
+lines:[["","Esa noche, Nico buscó en el armario de su abuela.","That night, Nico searched his grandmother's wardrobe."],
+["","Encontró una caja de metal y la abrió con cuidado.","He found a metal box and opened it carefully."],
+["","Dentro había una carta. Carmen la escribió, pero nunca la envió.","Inside there was a letter. Carmen wrote it but never sent it."],
+["Nico","Alba, es para Julián. ¿Se la damos?","Alba, it's for Julián. Shall we give it to him?"],
+["Alba","Primero léemela, por favor.","First read it to me, please."],
+["","Nico se la leyó en voz baja.","Nico read it to her in a low voice."],
+["Carmen","Querido Julián: te escucho cada noche en la radio, pero nunca te lo digo.","Dear Julián, I listen to you every night on the radio, but I never tell you."],
+["Carmen","Tengo miedo y no sé contestarte.","I'm afraid and I don't know how to answer you."],
+["","Alba tenía lágrimas en los ojos.","Alba had tears in her eyes."],
+["Alba","Tienes que dársela. Es suya.","You have to give it to him. It's his."],
+["Nico","¿Y si no quiere verme?","And if he doesn't want to see me?"],
+["Alba","Entonces se la lees por la radio.","Then you read it to him over the radio."],
+["","Nico miró el reloj. Eran casi las once.","Nico looked at the clock. It was almost eleven."]],
+words:[["el armario","wardrobe"],["la caja","box"],["con cuidado","carefully"],["enviar","to send"],["en voz baja","in a low voice"],["tener miedo","to be afraid"],["contestar","to answer"],["la lágrima","tear"]],
+quiz:[["¿Qué había en la caja?",["Dinero","Una llave","Una carta"],2,"Dentro había una carta."],["¿Para quién es la carta?",["Para Julián","Para Nico","Para Alba"],0,"Es para Julián."],["¿Por qué no contestaba Carmen?",["No tenía radio","Tenía miedo","No quería a Julián"],1,"Tengo miedo y no sé contestarte."],["¿Qué hora era al final?",["Casi las once","Las doce","Las nueve"],0,"Eran casi las once."]],
+find:{title:"Se la doy: two small pronouns",text:"The letter is la, because la carta is feminine. To him or to her is le, but before lo, la, los or las it turns into se. The person comes first, then the thing, which is the reverse of German.",
+rows:[["Le doy la carta.","Ich gebe ihm den Brief.","Я даю ему письмо.","I give him the letter."],["Se la doy.","Ich gebe ihn ihm.","Я даю его ему.","I give it to him."],["Tienes que dársela.","Du musst ihn ihm geben.","Ты должен отдать его ему.","You have to give it to him."]],
+warn:"Before a conjugated verb they are separate words. After an infinitive or a command they are attached and often need an accent: dársela, léemela.",
+cloze:[["La carta es para Alba. Nico ___ la lee.","se","to her, before la"],["¿El libro? Te ___ doy mañana.","lo","the book"],["¿Las fotos? Se ___ enseño ahora.","las","the photos"],["Alba quiere la llave. Tienes que ___ (dar + a ella + la llave).","dársela","one word"]]},
+talk:{who:"Alba",scene:"You have the letter in your hand. Alba wants to know what you will do with it, and why.",open:"Bueno, ya tienes la carta. ¿Qué vas a hacer? ¿Se la das a Julián?",en:"Well, you have the letter now. What are you going to do? Will you give it to Julián?"}},
+{title:"Contesta Nico",level:"B1",sum:"Nico presses the red button and answers. He tells Julián that Carmen died in spring and that she always listened. Julián invites him to bring the letter to the lighthouse at ten.",
+lines:[["","A las once en punto, la luz de la radio se encendió.","At eleven o'clock sharp, the light of the radio came on."],
+["Julián","Buenas noches, Carmen. Hace frío esta noche.","Good evening, Carmen. It's cold tonight."],
+["Julián","Llevo muchos años hablando solo, pero no me canso.","I've been talking to myself for many years, but I don't get tired of it."],
+["","Nico vio un botón rojo. Respiró hondo y lo pulsó.","Nico saw a red button. He took a deep breath and pressed it."],
+["Nico","Buenas noches, Julián. No soy Carmen. Soy Nico, su nieto.","Good evening, Julián. I'm not Carmen. I'm Nico, her grandson."],
+["","Durante un minuto solo se oyó el mar.","For a minute only the sea could be heard."],
+["Julián","¿Su nieto? ¿Y dónde está Carmen?","Her grandson? And where is Carmen?"],
+["Nico","Lo siento mucho. Mi abuela murió en primavera.","I'm very sorry. My grandmother died in spring."],
+["Julián","La espero desde hace cincuenta años.","I've been waiting for her for fifty years."],
+["Nico","Ella lo escuchaba cada noche. Nunca apagó la radio.","She listened to you every night. She never switched the radio off."],
+["Nico","Vivo en su piso desde hace unos días y tengo algo para usted.","I've been living in her flat for a few days and I have something for you."],
+["Julián","¿Para mí?","For me?"],
+["Nico","Una carta. ¿Puedo llevársela mañana?","A letter. May I bring it to you tomorrow?"],
+["Julián","Llevo toda la vida esperando esa carta. Ven al faro a las diez.","I've been waiting for that letter all my life. Come to the lighthouse at ten."]],
+words:[["en punto","on the dot"],["cansarse","to get tired"],["el botón","button"],["respirar hondo","to take a deep breath"],["pulsar","to press"],["lo siento","I'm sorry"],["la primavera","spring (season)"],["esperar","to wait; to hope"]],
+quiz:[["¿Qué hizo Nico?",["Apagó la radio","Pulsó el botón rojo","Llamó a Alba"],1,"Nico vio un botón rojo. Respiró hondo y lo pulsó."],["¿Cuándo murió Carmen?",["En primavera","En verano","En invierno"],0,"Mi abuela murió en primavera."],["¿Cuánto tiempo lleva Julián esperando?",["Cinco años","Quince años","Cincuenta años"],2,"La espero desde hace cincuenta años."],["¿Dónde van a verse?",["En el piso","En el faro","En la playa"],1,"Ven al faro a las diez."]],
+find:{title:"Desde hace: forget English here",text:"Julián says la espero, in the present, because he is still waiting. English needs have been waiting. German and Russian use the present, exactly like Spanish.",
+rows:[["La espero desde hace cincuenta años.","Ich warte seit fünfzig Jahren auf sie.","Я жду её уже пятьдесят лет.","I have been waiting for her for fifty years."],["Vivo aquí desde hace unos días.","Ich wohne seit ein paar Tagen hier.","Я живу здесь уже несколько дней.","I have been living here for a few days."],["Llevo años hablando solo.","Ich rede seit Jahren mit mir selbst.","Я уже много лет говорю сам с собой.","I have been talking to myself for years."]],
+warn:"Use desde hace with a length of time and desde with a starting point: desde hace tres años, but desde enero. Llevar plus the -ndo form means the same and is very common in speech.",
+cloze:[["Estudio español desde ___ un año.","hace","a length of time"],["Trabajo aquí ___ enero.","desde","a starting point"],["Nico ___ (llevar) una semana viviendo en Cádiz.","lleva","he"],["Llevo dos horas ___ (esperar).","esperando","-ndo form"]]},
+talk:{who:"Julián",scene:"It is eleven at night. You press the red button. Julián is on the other end and is curious about your life.",open:"Buenas noches. Aquí Julián, desde el faro. ¿Con quién hablo? ¿Y cuánto tiempo llevas en Cádiz?",en:"Good evening. Julián here, from the lighthouse. Who am I speaking to? And how long have you been in Cádiz?"}},
+{title:"Quiero que vengas",level:"B1",sum:"At the lighthouse Nico reads Carmen's letter to Julián. Julián forgives her and asks Nico to talk with him by radio every night at eleven. Nico decides he may stay a while in Cádiz.",
+lines:[["","A las diez de la mañana, Nico subió las escaleras del faro.","At ten in the morning, Nico climbed the stairs of the lighthouse."],
+["","Julián abrió la puerta. Tenía el pelo blanco y los ojos muy claros.","Julián opened the door. He had white hair and very light eyes."],
+["Julián","Pasa, hijo. Quiero que te sientes aquí, junto a la ventana.","Come in, son. I want you to sit here, by the window."],
+["Nico","Aquí está la carta. ¿Quiere que se la lea?","Here's the letter. Do you want me to read it to you?"],
+["Julián","Sí, por favor. No quiero que me veas llorar, pero léela.","Yes, please. I don't want you to see me cry, but read it."],
+["","Nico leyó despacio. Julián escuchaba y miraba el mar.","Nico read slowly. Julián listened and watched the sea."],
+["Carmen","Ojalá estés bien. Espero que me perdones algún día.","I hope you are well. I hope you forgive me one day."],
+["Julián","No hay nada que perdonar.","There is nothing to forgive."],
+["","Los dos estuvieron un rato en silencio.","The two of them were silent for a while."],
+["Julián","¿Cuándo vuelves a Alemania?","When are you going back to Germany?"],
+["Nico","No lo sé. Quizás me quede un tiempo.","I don't know. Maybe I'll stay for a while."],
+["Julián","Me alegro. Entonces quiero pedirte algo.","I'm glad. Then I want to ask you for something."],
+["Julián","Quiero que hables conmigo por la radio cada noche.","I want you to talk with me on the radio every night."],
+["Nico","Con mucho gusto. Pero es importante que me corrija el español.","With pleasure. But it's important that you correct my Spanish."],
+["","Esa noche la radio se encendió otra vez, y hablaron dos voces.","That night the radio turned on again, and two voices spoke."]],
+words:[["la escalera","staircase, ladder"],["junto a","next to"],["llorar","to cry"],["despacio","slowly"],["ojalá","I hope, if only"],["perdonar","to forgive"],["quedarse","to stay"],["pedir","to ask for"]],
+quiz:[["¿Cómo tenía el pelo Julián?",["Negro","Blanco","Rubio"],1,"Tenía el pelo blanco."],["¿Quién leyó la carta?",["Nico","Julián","Alba"],0,"Nico leyó despacio."],["¿Qué piensa Julián de Carmen?",["Está enfadado","No la recuerda","No hay nada que perdonar"],2,"No hay nada que perdonar."],["¿Qué le pide Julián a Nico?",["Que vuelva a Alemania","Que hable con él cada noche","Que venda la radio"],1,"Quiero que hables conmigo por la radio cada noche."]],
+find:{title:"Quiero que vengas: think чтобы",text:"When one person wants another to do something, Spanish changes the verb after que. Russian does it too: after чтобы you switch to a special form. If Russian needs чтобы after a wish, Spanish needs the subjunctive.",
+rows:[["Quiero que vengas.","Ich will, dass du kommst.","Я хочу, чтобы ты пришёл.","I want you to come."],["Es importante que me corrija.","Es ist wichtig, dass Sie mich korrigieren.","Важно, чтобы вы меня поправляли.","It is important that you correct me."],["Quiero venir.","Ich will kommen.","Я хочу прийти.","I want to come."]],
+warn:"Same person twice means a plain infinitive, as in the third example. Spanish goes further than Russian: espero que, ojalá and quizás (often) take the subjunctive as well.",
+cloze:[["Quiero que tú ___ (hablar) más despacio.","hables","hablar, tú"],["Espero que Julián ___ (estar) bien.","esté","estar, él"],["Es importante que nosotros ___ (practicar).","practiquemos","practicar, nosotros"],["Quiero ___ (hablar) bien español.","hablar","same person"]]},
+talk:{who:"Julián",scene:"It is eleven at night again. Julián wants to spend tomorrow with you and your friends.",open:"Buenas noches, amigo. Quiero que pasemos juntos el día de mañana. ¿Qué te gustaría hacer?",en:"Good evening, my friend. I want us to spend tomorrow together. What would you like to do?"}}];
+// The same six chapters for the first steps (A0): present tense, short sentences. Title, sum and speaker come from CHAPTERS.
+const EASY=[
+{lines:[["","Nico vive en Hamburgo.","Nico lives in Hamburg."],
+["","Un día recibe una carta de Cádiz.","One day he receives a letter from Cádiz."],
+["","El piso de su abuela ahora es de Nico.","His grandmother's flat now belongs to Nico."],
+["","Nico viaja a Cádiz con una maleta.","Nico travels to Cádiz with a suitcase."],
+["","El piso es antiguo y tranquilo.","The flat is old and quiet."],
+["","En la puerta hay una mujer.","At the door there is a woman."],
+["Alba","Hola, soy Alba, la vecina.","Hi, I'm Alba, the neighbour."],
+["Nico","Hola, me llamo Nico.","Hi, my name is Nico."],
+["Alba","¿Te gusta el piso?","Do you like the flat?"],
+["Nico","Sí, me gusta mucho.","Yes, I like it a lot."],
+["Nico","Y me gustan las ventanas.","And I like the windows."],
+["","En el salón hay una radio roja.","In the living room there is a red radio."],
+["","La radio funciona solo por la noche.","The radio only works at night."],
+["","A las once, la radio se enciende sola.","At eleven, the radio turns on by itself."],
+["Julián","Buenas noches, Carmen. ¿Estás ahí?","Good evening, Carmen. Are you there?"]],
+words:[["la carta","letter"],["el piso","flat, apartment"],["la abuela","grandmother"],["la maleta","suitcase"],["la vecina","neighbour (f)"],["la ventana","window"],["la noche","night"],["rojo, roja","red"]],
+quiz:[["¿Qué recibe Nico?",["Una carta","Una radio","Una foto"],0,"Un día recibe una carta de Cádiz."],["¿Quién es Alba?",["La abuela","La vecina","La hermana"],1,"Hola, soy Alba, la vecina."],["¿Cómo es el piso?",["Nuevo","Pequeño","Antiguo y tranquilo"],2,"El piso es antiguo y tranquilo."],["¿Qué hay en el salón?",["Una foto","Una radio roja","Una maleta"],1,"En el salón hay una radio roja."]],
+find:{title:"Me gusta: the thing is the subject",text:"One thing: me gusta. Several things: me gustan. The verb follows the thing, not the person. Your German and Russian already work this way.",
+rows:[["Me gusta el piso.","Mir gefällt die Wohnung.","Мне нравится квартира.","I like the flat."],["Me gustan las ventanas.","Mir gefallen die Fenster.","Мне нравятся окна.","I like the windows."],["¿Te gusta la radio?","Gefällt dir das Radio?","Тебе нравится радио?","Do you like the radio?"]],
+warn:"Do not say yo gusto for I like. Start with me: me gusta.",
+cloze:[["Me ___ la radio.","gusta","one thing"],["Me ___ las ventanas.","gustan","several things"],["¿Te ___ el mar?","gusta","one thing"],["___ gusta Cádiz. Soy Nico.","me","to me"]]},
+talk:{scene:"You have just moved in next door. Alba, the friendly neighbour, wants to get to know you.",open:"¡Hola! Soy Alba. ¿Cómo te llamas?",en:"Hi! I'm Alba. What's your name?"}},
+{lines:[["","Es de noche. Nico está solo.","It is night. Nico is alone."],
+["","Nico está muy nervioso.","Nico is very nervous."],
+["","En la radio habla un hombre mayor.","An older man is speaking on the radio."],
+["Julián","Hoy el mar está gris.","Today the sea is grey."],
+["Julián","Y yo estoy un poco triste.","And I am a little sad."],
+["Julián","Buenas noches, Carmen. Hasta mañana.","Good night, Carmen. Until tomorrow."],
+["","Por la mañana, Nico habla con Alba.","In the morning, Nico talks to Alba."],
+["Nico","Alba, hay un hombre en la radio.","Alba, there is a man on the radio."],
+["Alba","¿Un hombre? ¿Estás seguro?","A man? Are you sure?"],
+["Nico","Sí, estoy seguro. ¿Quién es?","Yes, I'm sure. Who is he?"],
+["Alba","No lo sé. Mira, aquí hay una foto.","I don't know. Look, there is a photo here."],
+["","La foto está detrás de la radio.","The photo is behind the radio."],
+["","En la foto, Carmen es joven.","In the photo, Carmen is young."],
+["","Está en la playa con un chico.","She is on the beach with a boy."],
+["Alba","La playa está cerca. ¡Es el faro!","The beach is near. It's the lighthouse!"],
+["","En la foto hay un nombre: Julián.","On the photo there is a name: Julián."]],
+words:[["el hombre","man"],["el mar","sea"],["triste","sad"],["hoy","today"],["mañana","tomorrow; morning"],["detrás de","behind"],["la playa","beach"],["el faro","lighthouse"]],
+quiz:[["¿Cómo está Nico?",["Contento","Nervioso","Cansado"],1,"Nico está muy nervioso."],["¿Quién habla en la radio?",["Un hombre mayor","Un niño","Alba"],0,"En la radio habla un hombre mayor."],["¿Dónde está la foto?",["En la cocina","En la maleta","Detrás de la radio"],2,"La foto está detrás de la radio."],["¿Con quién está Carmen en la foto?",["Con Alba","Con un chico","Con Nico"],1,"Está en la playa con un chico."]],
+find:{title:"Two words for to be: es and está",text:"Es says what someone or something is. Está says how it is today, or where it is. German has one word for both, sein. Russian mostly leaves the verb out.",
+rows:[["Carmen es joven.","Carmen ist jung.","Кармен молодая.","Carmen is young."],["Nico está nervioso.","Nico ist nervös.","Нико нервничает.","Nico is nervous."],["La playa está cerca.","Der Strand ist in der Nähe.","Пляж рядом.","The beach is near."]],
+warn:"I am has two forms as well: soy Nico, but estoy triste.",
+cloze:[["El mar ___ gris hoy.","está","how it is today"],["Julián ___ un hombre mayor.","es","what he is"],["La foto ___ en el salón.","está","where it is"],["Yo ___ triste hoy.","estoy","how I am today"]]},
+talk:{scene:"Alba pours you a coffee. The old photo lies on the table between you.",open:"¡Hola! Aquí está la foto. ¿Quién está en la foto?",en:"Hi! Here is the photo. Who is in the photo?"}},
+{lines:[["","Nico y Alba caminan al faro.","Nico and Alba walk to the lighthouse."],
+["","Hace viento. El mar está gris.","It is windy. The sea is grey."],
+["","Un pescador trabaja en su barca.","A fisherman is working on his boat."],
+["Nico","Hola. ¿Quiénes son estas personas?","Hello. Who are these people?"],
+["Pescador","¡Son Carmen y Julián!","They are Carmen and Julián!"],
+["Pescador","Es una historia muy antigua.","It is a very old story."],
+["Pescador","Julián trabaja en el faro.","Julián works at the lighthouse."],
+["Pescador","Carmen vende pan en la playa.","Carmen sells bread on the beach."],
+["Pescador","Los dos bailan y hablan mucho.","The two of them dance and talk a lot."],
+["Alba","¿Y después?","And then?"],
+["Pescador","Una noche, Carmen viaja a Alemania.","One night, Carmen travels to Germany."],
+["Pescador","Ahora Julián está solo.","Now Julián is alone."],
+["Nico","¿Por qué viaja Carmen?","Why does Carmen leave?"],
+["Pescador","No lo sé. Es un secreto.","I don't know. It's a secret."],
+["","Nico mira el faro. Hay una luz.","Nico looks at the lighthouse. There is a light."]],
+words:[["caminar","to walk"],["el viento","wind"],["el pescador","fisherman"],["la barca","small boat"],["trabajar","to work"],["el pan","bread"],["bailar","to dance"],["la luz","light"]],
+quiz:[["¿Quién trabaja en la barca?",["Alba","Un pescador","Nico"],1,"Un pescador trabaja en su barca."],["¿Dónde trabaja Julián?",["En la playa","En el piso","En el faro"],2,"Julián trabaja en el faro."],["¿Qué vende Carmen?",["Pan","Café","Fotos"],0,"Carmen vende pan en la playa."],["¿Qué hay en el faro?",["Una carta","Una luz","Una radio"],1,"Hay una luz."]],
+find:{title:"The ending tells you who",text:"Trabajo is I work, trabajas is you work, trabaja is he or she works, trabajan is they work. German and Russian change the ending in the same way.",
+rows:[["Trabajo aquí.","Ich arbeite hier.","Я работаю здесь.","I work here."],["¿Trabajas aquí?","Arbeitest du hier?","Ты работаешь здесь?","Do you work here?"],["Julián trabaja en el faro.","Julián arbeitet im Leuchtturm.","Хулиан работает на маяке.","Julián works at the lighthouse."],["Nico y Alba hablan.","Nico und Alba sprechen.","Нико и Альба разговаривают.","Nico and Alba are talking."]],
+warn:"Because the ending is clear, Spanish usually drops yo and tú. Trabajo aquí is a complete sentence.",
+cloze:[["Yo ___ en Cádiz.","trabajo","trabajar, yo"],["Nico ___ el mar.","mira","mirar, Nico"],["Nico y Alba ___ español.","hablan","hablar, they"],["¿Tú ___ mucho?","bailas","bailar, tú"]]},
+talk:{scene:"The fisherman is in no hurry. He asks you simple questions about your life.",open:"¡Hola! Yo trabajo aquí, en el mar. ¿Dónde trabajas tú?",en:"Hello! I work here, at sea. Where do you work?"}},
+{lines:[["","Es de noche. Nico busca en el armario.","It is night. Nico looks in the wardrobe."],
+["","Hay una caja de metal.","There is a metal box."],
+["","Nico abre la caja.","Nico opens the box."],
+["","En la caja hay una carta.","In the box there is a letter."],
+["Nico","Alba, es una carta de Carmen.","Alba, it's a letter from Carmen."],
+["Nico","La carta es para Julián.","The letter is for Julián."],
+["Alba","¿Para Julián? Lee, por favor.","For Julián? Read it, please."],
+["","Nico lee la carta.","Nico reads the letter."],
+["Carmen","Querido Julián: escucho la radio cada noche.","Dear Julián, I listen to the radio every night."],
+["Carmen","Pero no hablo. Tengo miedo.","But I don't speak. I'm afraid."],
+["","Alba está triste.","Alba is sad."],
+["Alba","Julián no tiene la carta.","Julián doesn't have the letter."],
+["Nico","¿Y ahora?","And now?"],
+["Alba","Ahora hablas tú con Julián, por la radio.","Now you talk to Julián, on the radio."],
+["","Nico mira el reloj. Son casi las once.","Nico looks at the clock. It is almost eleven."]],
+words:[["buscar","to look for"],["el armario","wardrobe"],["la caja","box"],["abrir","to open"],["leer","to read"],["escuchar","to listen"],["tengo miedo","I'm afraid"],["el reloj","clock, watch"]],
+quiz:[["¿Qué hay en la caja?",["Una llave","Una foto","Una carta"],2,"En la caja hay una carta."],["¿Para quién es la carta?",["Para Julián","Para Nico","Para Alba"],0,"La carta es para Julián."],["¿Por qué no habla Carmen?",["No tiene radio","Tiene miedo","Está en el faro"],1,"Pero no hablo. Tengo miedo."],["¿Qué hora es?",["Casi las once","Las doce","Las nueve"],0,"Son casi las once."]],
+find:{title:"El or la, un or una",text:"Every Spanish noun is el or la. Most words ending in -o take el, most words ending in -a take la. That is close to Russian, where most nouns ending in -а are feminine too. There is no third gender.",
+rows:[["el armario, un armario","der Schrank, ein Schrank","шкаф","the wardrobe, a wardrobe"],["la caja, una caja","die Kiste, eine Kiste","коробка","the box, a box"],["la carta, una carta","der Brief, ein Brief","письмо","the letter, a letter"]],
+warn:"The gender often differs from German and Russian, so learn each word with its article. A few break the rule: el día, la mano, la foto.",
+cloze:[["Nico abre ___ caja.","la","the"],["Nico busca en ___ armario.","el","the"],["Hay ___ carta para Julián.","una","a"],["Hay ___ hombre en la radio.","un","a"]]},
+talk:{scene:"Alba sees the metal box on the table and is curious.",open:"¡Mira, una caja! ¿Qué hay en la caja?",en:"Look, a box! What is in the box?"}},
+{lines:[["","Son las once. La radio se enciende.","It is eleven o'clock. The radio turns on."],
+["Julián","Buenas noches, Carmen.","Good evening, Carmen."],
+["Julián","Hoy hace frío en el faro.","It's cold in the lighthouse today."],
+["","Nico ve un botón rojo.","Nico sees a red button."],
+["","Nico pulsa el botón.","Nico presses the button."],
+["Nico","Buenas noches, Julián.","Good evening, Julián."],
+["Nico","No soy Carmen. Soy Nico.","I'm not Carmen. I'm Nico."],
+["Nico","Carmen es mi abuela.","Carmen is my grandmother."],
+["Julián","¿Dónde está Carmen?","Where is Carmen?"],
+["Nico","Lo siento mucho. Carmen está muerta.","I'm very sorry. Carmen is dead."],
+["","Julián no habla. Nico escucha el mar.","Julián does not speak. Nico listens to the sea."],
+["Nico","Tengo una carta para usted.","I have a letter for you."],
+["Julián","¿Una carta de Carmen?","A letter from Carmen?"],
+["Nico","Sí. No es muy larga.","Yes. It isn't very long."],
+["Julián","Mañana estoy en el faro, a las diez.","Tomorrow I'm at the lighthouse, at ten."]],
+words:[["hace frío","it's cold"],["el botón","button"],["pulsar","to press"],["lo siento","I'm sorry"],["muerto, muerta","dead"],["para","for"],["usted","you (polite)"],["largo, larga","long"]],
+quiz:[["¿Qué pulsa Nico?",["Una luz","Un botón rojo","Una carta"],1,"Nico ve un botón rojo."],["¿Quién es Carmen?",["La abuela de Nico","La vecina","La hermana de Nico"],0,"Carmen es mi abuela."],["¿Qué tiene Nico para Julián?",["Una radio","Un café","Una carta"],2,"Tengo una carta para usted."],["¿Dónde está Julián mañana?",["En el piso","En el faro","En Alemania"],1,"Mañana estoy en el faro, a las diez."]],
+find:{title:"No goes before the verb",text:"Put no directly before the verb and the sentence is negative. Russian does exactly this with не. German puts nicht later.",
+rows:[["No soy Carmen.","Ich bin nicht Carmen.","Я не Кармен.","I am not Carmen."],["Julián no habla.","Julián spricht nicht.","Хулиан не говорит.","Julián does not speak."],["No tengo nada.","Ich habe nichts.","У меня ничего нет.","I have nothing."]],
+warn:"Two negatives are normal, as in Russian: no tengo nada. No also means the answer no: No, no soy Carmen.",
+cloze:[["Nico ___ es el hermano de Carmen.","no","not"],["No ___ Carmen. Soy Nico.","soy","I am"],["Julián no ___.","habla","hablar, Julián"],["No tengo ___.","nada","nothing"]]},
+talk:{scene:"It is eleven at night. You press the red button. Julián is on the other end and does not know you.",open:"Buenas noches. Soy Julián. ¿Quién eres tú?",en:"Good evening. I'm Julián. Who are you?"}},
+{lines:[["","Son las diez. Nico está en el faro.","It is ten o'clock. Nico is at the lighthouse."],
+["","Julián abre la puerta.","Julián opens the door."],
+["","Julián tiene el pelo blanco.","Julián has white hair."],
+["Julián","Hola, Nico. ¿Quieres un café?","Hello, Nico. Do you want a coffee?"],
+["Nico","Sí, gracias. Aquí está la carta.","Yes, thank you. Here is the letter."],
+["Julián","Quiero escuchar la carta.","I want to hear the letter."],
+["","Nico lee despacio.","Nico reads slowly."],
+["Carmen","Julián, te quiero. Perdón.","Julián, I love you. Forgive me."],
+["","Los dos miran el mar.","The two of them look at the sea."],
+["Julián","Gracias, Nico. Ahora estoy contento.","Thank you, Nico. Now I'm happy."],
+["Julián","¿Quieres volver a Alemania?","Do you want to go back to Germany?"],
+["Nico","No. Quiero vivir en Cádiz.","No. I want to live in Cádiz."],
+["Nico","Y quiero hablar bien español.","And I want to speak Spanish well."],
+["Julián","¡Muy bien! Hablamos cada noche.","Very good! We talk every night."],
+["","A las once, hay dos voces en la radio.","At eleven, there are two voices on the radio."]],
+words:[["la puerta","door"],["el pelo","hair"],["despacio","slowly"],["te quiero","I love you"],["contento, contenta","happy"],["volver","to go back"],["vivir","to live"],["cada noche","every night"]],
+quiz:[["¿Cómo es el pelo de Julián?",["Negro","Blanco","Rojo"],1,"Julián tiene el pelo blanco."],["¿Quién lee la carta?",["Nico","Julián","Alba"],0,"Nico lee despacio."],["¿Cómo está Julián ahora?",["Triste","Nervioso","Contento"],2,"Ahora estoy contento."],["¿Dónde quiere vivir Nico?",["En Hamburgo","En Cádiz","En el faro"],1,"Quiero vivir en Cádiz."]],
+find:{title:"Quiero plus a verb: say what you want",text:"Quiero is I want, quieres is you want, quiere is he or she wants. The second verb stays in its basic form: quiero hablar. German and Russian do the same, but Spanish never sends the verb to the end.",
+rows:[["Quiero hablar español.","Ich will Spanisch sprechen.","Я хочу говорить по-испански.","I want to speak Spanish."],["¿Quieres un café?","Willst du einen Kaffee?","Хочешь кофе?","Do you want a coffee?"],["Nico quiere vivir en Cádiz.","Nico will in Cádiz leben.","Нико хочет жить в Кадисе.","Nico wants to live in Cádiz."]],
+warn:"With a person, querer means to love: te quiero is I love you.",
+cloze:[["Yo ___ un café.","quiero","I want"],["¿Tú ___ bailar?","quieres","you want"],["Nico ___ vivir en Cádiz.","quiere","he wants"],["Quiero ___ español.","hablar","to speak"]]},
+talk:{scene:"It is eleven at night again. Julián wants to spend tomorrow with you.",open:"Hola, amigo. ¿Qué quieres hacer mañana?",en:"Hello, my friend. What do you want to do tomorrow?"}}
+].map((c,i)=>({...CHAPTERS[i],...c,level:"A0",talk:{who:CHAPTERS[i].talk.who,...c.talk}}));
+// What each conversation is for: a goal, the points it moves through, and phrases to learn first (kit for A0 and A1, kit2 and beats2 above).
+const PLAN=[
+{goal:"Get to know your new neighbour",beats:["Say your name and where you are from","Say which languages you speak","Say who you live with","Say what you like and what you do not like","Ask Alba a question about her life"],
+kit:[["Me llamo …","My name is …"],["Soy de …","I'm from …"],["Vivo con mi familia.","I live with my family."],["Hablo alemán, inglés y ruso.","I speak German, English and Russian."],["Me gusta el mar.","I like the sea."],["No me gusta el frío.","I don't like the cold."],["¿Y tú?","And you?"]],
+kit2:[["Acabo de llegar a Cádiz.","I've just arrived in Cádiz."],["Soy de …, pero vivo en …","I'm from …, but I live in …"],["Estoy aprendiendo español.","I'm learning Spanish."],["Lo que más me gusta es el mar.","What I like most is the sea."],["¿Hace mucho que vives aquí?","Have you lived here long?"],["¿Cómo se dice …?","How do you say …?"]]},
+{goal:"Find out with Alba who is in the old photo",beats:["Say who you can see in the photo","Say where the people are","Say what they look like or how they feel","Guess who the boy is","Decide together where to go next"],
+kit:[["En la foto hay una mujer.","In the photo there is a woman."],["Es joven.","She is young."],["Están en la playa.","They are on the beach."],["Está contenta.","She is happy."],["Creo que es su amigo.","I think he is her friend."],["No lo sé.","I don't know."],["¡Vamos al faro!","Let's go to the lighthouse!"]],
+kit2:[["Parece que están contentos.","They seem to be happy."],["Yo creo que son novios.","I think they are a couple."],["Al fondo se ve el faro.","You can see the lighthouse in the background."],["Quizás es su hermano.","Maybe he is her brother."],["No estoy seguro.","I'm not sure."],["Podemos preguntar a alguien.","We can ask somebody."]]},
+{goal:"Compare your daily life with the fisherman's",beats:["Say what you do for work","Say what you do in the morning","Say what you do in the evening","Ask the fisherman about his day","Say what you do at the weekend"],
+kit:[["Trabajo en una oficina.","I work in an office."],["Por la mañana bebo café.","In the morning I drink coffee."],["Por la noche leo.","In the evening I read."],["Los sábados descanso.","On Saturdays I rest."],["Trabajo mucho.","I work a lot."],["¿A qué hora trabajas?","What time do you work?"],["también","also, too"]],
+beats2:["Say where you lived as a child","Say what you did every summer","Tell one thing that happened one day","Ask the fisherman about his youth","Compare life then and now"],
+kit2:[["Cuando era niño, vivía en …","When I was a child, I lived in …"],["Todos los veranos íbamos al mar.","Every summer we went to the sea."],["Un día pasó algo raro.","One day something strange happened."],["Antes trabajaba en …","I used to work in …"],["Me acuerdo de …","I remember …"],["¿Y usted qué hacía?","And what did you do?"]]},
+{goal:"Decide with Alba what to do with the letter",beats:["Say what is in the box","Say who the letter is for","Say whether you want to call Julián or visit him","Give a reason","Make a plan with Alba: when and where"],
+kit:[["En la caja hay una carta.","In the box there is a letter."],["Es para Julián.","It's for Julián."],["Creo que sí.","I think so."],["Creo que no.","I don't think so."],["Porque es importante.","Because it's important."],["Buena idea.","Good idea."],["Vamos mañana.","Let's go tomorrow."]],
+kit2:[["Yo se la daría.","I would give it to him."],["Depende de Julián.","It depends on Julián."],["Tienes razón.","You're right."],["No estoy de acuerdo.","I don't agree."],["¿Y si se enfada?","And if he gets angry?"],["Tenemos que decírselo.","We have to tell him."]]},
+{goal:"Make your first radio call to Julián",beats:["Greet Julián and say who you are","Say where you are and what is around you","Say something about your family","Ask Julián about life in the lighthouse","Say goodbye and agree on the next call"],
+kit:[["Soy un amigo de Nico.","I'm a friend of Nico's."],["Estoy en casa.","I'm at home."],["Tengo un hermano.","I have a brother."],["No tengo hijos.","I don't have children."],["¿Cómo es el faro?","What is the lighthouse like?"],["¿Puede repetir, por favor?","Can you repeat that, please?"],["Hasta mañana.","See you tomorrow."]],
+kit2:[["Llevo una semana en Cádiz.","I've been in Cádiz for a week."],["Estudio español desde hace un año.","I've been studying Spanish for a year."],["Le llamo desde el piso de Carmen.","I'm calling you from Carmen's flat."],["Cuénteme algo de usted.","Tell me something about yourself."],["Debe de ser muy duro.","It must be very hard."],["Hasta mañana, que descanse.","Until tomorrow, rest well."]]},
+{goal:"Plan a day in Cádiz with Julián",beats:["Say what you want to do","Say what you want to eat or drink","Say what you do not want to do","Invite Alba or Nico","Agree on a time and a place"],
+kit:[["Quiero ver el mar.","I want to see the sea."],["Quiero comer pescado.","I want to eat fish."],["No quiero caminar mucho.","I don't want to walk much."],["¿Quieres venir?","Do you want to come?"],["Por la mañana.","In the morning."],["A las diez en el faro.","At ten at the lighthouse."],["¡Perfecto!","Perfect!"]],
+kit2:[["Me gustaría que vinieras.","I would like you to come."],["Espero que haga buen tiempo.","I hope the weather is good."],["Es mejor que vayamos temprano.","It's better that we go early."],["¿Qué te apetece hacer?","What do you feel like doing?"],["Ojalá venga Alba también.","I hope Alba comes too."],["Quedamos a las diez.","Let's meet at ten."]]}];
+</script>
+<script>{
+/*pure*/
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+// When a card comes back: FSRS-6 with its default values, https://github.com/open-spaced-repetition/py-fsrs (fsrs/scheduler.py).
+// s is the number of days until the chance to remember falls to 90%, d the difficulty from 1 to 10, last the day of the last answer.
+// shortcut: default values for everybody, fit them to the learner once there are many hundred answers.
+const W=[.212,1.2931,2.3065,8.2956,6.4133,.8334,3.0194,.001,1.8722,.1666,.796,1.4835,.0614,.2629,1.6483,.6014,1.8729,.5425,.0912,.0658,.1542];
+const within=(x,a,b)=>Math.min(Math.max(x,a),b),diff0=r=>W[4]-Math.exp(W[5]*(r-1))+1;
+// Never longer than a year, so every word is asked now and then.
+const wait=s=>within(Math.round(s),1,365);
+// Cards from before had fixed steps of 1, 3, 7, 16 and 35 days.
+const memory=c=>{if(c.s||!c.box)return c;const s=[0,1,3,7,16,35,90,180,365][c.box];return{...c,s,d:within(diff0(3)+Math.min(c.miss||0,3),1,10),last:c.due-s}};
+// r: 1 forgotten, 2 a small slip, 3 known. A forgotten card is due again today.
+const grade=(old,r,today)=>{const{box,...c}=memory(old);let s,d;
+ if(!c.s){s=W[r-1];d=within(diff0(r),1,10)}
+ else{const gap=Math.max(0,today-c.last),R=(1+(.9**(-1/W[20])-1)*gap/c.s)**-W[20];
+  if(gap<1){const up=Math.exp(W[17]*(r-3+W[18]))*c.s**-W[19];s=c.s*(r>1?Math.max(up,1):up)}
+  else if(r>1)s=c.s*(1+Math.exp(W[8])*(11-c.d)*c.s**-W[9]*(Math.exp((1-R)*W[10])-1)*(r===2?W[15]:1));
+  else s=Math.min(W[11]*c.d**-W[12]*((c.s+1)**W[13]-1)*Math.exp((1-R)*W[14]),c.s/Math.exp(W[17]*W[18]));
+  d=within(W[7]*diff0(4)+(1-W[7])*(c.d+(10-c.d)*-W[6]*(r-3)/9),1,10)}
+ s=Math.max(s,.001);return{...c,s,d,last:today,due:r>1?today+wait(s):today,miss:(c.miss||0)+(r>1?0:1)}};
+const LV=["A0","A1","A2","B1","B2"];
+// res holds shares from 0 to 1: feel (own estimate), quiz and cloze (first tries). Going up needs real answers, not only a feeling.
+const score=res=>{const a=["feel","quiz","cloze"].map(k=>res[k]).filter(x=>typeof x==="number");return a.length?a.reduce((x,y)=>x+y)/a.length:null};
+const nextLevel=(now,chapter,res)=>{const s=score(res),c=LV.indexOf(chapter),n=LV.includes(now)?LV.indexOf(now):c;if(s===null||c<0)return now;
+ return LV[s<.6?Math.max(0,Math.min(n,c-1)):res.quiz===undefined&&res.cloze===undefined?Math.max(n,c):s>=.9?Math.min(4,Math.max(n,c+1)):c]};
+// Marks each target word as heard or not, in order (longest common subsequence).
+const compare=(target,said)=>{const words=target.split(/\s+/).filter(norm),a=words.map(norm),b=norm(said).split(" "),n=a.length,m=b.length,t=Array.from({length:n+1},()=>Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)t[i][j]=a[i]===b[j]?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);
+ const out=[];for(let i=0,j=0;i<n;i++){while(j<m&&a[i]!==b[j]&&t[i][j+1]===t[i][j])j++;const hit=j<m&&a[i]===b[j];out.push([words[i],hit]);if(hit)j++}return out};
+const valid=c=>{const s=x=>typeof x==="string"&&x.trim(),all=(a,n,f)=>Array.isArray(a)&&a.length>=n&&a.every(f),strs=n=>r=>Array.isArray(r)&&r.length===n&&r.every(s);
+ return!!(c&&[c.title,c.level,c.sum,c.find?.title,c.find?.text,c.find?.warn,c.talk?.who,c.talk?.scene,c.talk?.open,c.talk?.en].every(s)&&all(c.lines,8,r=>Array.isArray(r)&&r.length===3&&typeof r[0]==="string"&&s(r[1])&&s(r[2])&&r[1].length<1000)&&all(c.words,4,strs(2))&&all(c.quiz,3,q=>Array.isArray(q)&&s(q[0])&&all(q[1],2,s)&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length&&s(q[3]))&&all(c.find.rows,2,strs(4))&&all(c.find.cloze,3,r=>strs(3)(r)&&r[0].includes("___")))};
+// Speech recognition may write numbers as digits, so lines with them would be marked wrong.
+const NUM=/\b(diez|once|doce|veinte|treinta|cincuenta)\b/i;
+const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]};
+// right, close (one letter off, or only the article differs) or wrong. "rojo, roja" accepts either form.
+const judge=(target,said)=>{const b=norm(said),bare=s=>s.replace(/^(el|la|los|las|un|una) /,""),t=(/^\S+, \S+$/.test(target)?[target,...target.split(", ")]:[target]).map(norm);
+ if(!b)return"wrong";if(t.includes(b))return"right";
+ // "Me llamo …" is right with any words in the open place.
+ if(target.includes("…")&&new RegExp("^"+target.split("…").map(norm).join(" .+ ").trim()+"$").test(b))return"right";return t.some(a=>a!==bare(a)&&bare(a)===bare(b)||a.length>4&&dist(a,b)===1)?"close":"wrong"};
+// The word a gap card asks for: "¿Te ___ el piso? (one thing)" with "¿Te gusta el piso?" gives "gusta".
+const gapOf=(en,es)=>{const m=/^(.*?)___(.*?)( \([^()]*\))?$/.exec(en);return m&&es.startsWith(m[1])&&es.endsWith(m[2])?es.slice(m[1].length,es.length-m[2].length):""};
+// A mixed round built from the chapter itself: words, gaps, word order, dictation, free writing. From easy to hard.
+const exercises=(c,rnd)=>{const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const tile=s=>s.split(/\s+/).map(w=>w.replace(/[^\p{L}]/gu,"")).filter(Boolean).map((w,i)=>i||/^(Nico|Alba|Carmen|Julián)$/.test(w)?w:w.toLowerCase());
+ const fit=mix(c.lines.filter(l=>{const n=tile(l[1]).length;return n>=4&&n<=12&&!NUM.test(l[1])})),many=l=>/[.?!:].*\p{L}/u.test(l[1]);
+ // Single sentences first; lines with two sentences only fill up.
+ const free=[...fit.filter(l=>!many(l)),...fit.filter(many)],take=n=>free.splice(0,n);
+ const rows=mix(c.find.rows.filter(x=>/[.?!]$/.test(x[0]))).map(x=>({k:"write",es:x[0],en:x[3],de:x[1],ru:x[2]}));
+ const gap=x=>{const p=/ \(([^)]*)\)/.exec(x[0]),ask=x[0].replace(p?p[0]:"","");return{k:"gap",es:x[1],ask,hint:p&&!x[2].includes(p[1])?p[1]+", "+x[2]:x[2],full:ask.replace("___",x[1])}};
+ const build=take(3).map(l=>{const own=tile(l[1]),has=own.map(norm),extra=mix(c.lines.flatMap(x=>tile(x[1])).filter(w=>!has.includes(norm(w))&&w.length>1)).slice(0,2);return{k:"build",es:l[1],en:l[2],tiles:mix([...own,...extra])}});
+ const hear=take(2).map(l=>({k:"hear",es:l[1],en:l[2]}));
+ const write=[...rows,...take(3).map(l=>({k:"write",es:l[1],en:l[2]}))].slice(0,3);
+ return[...mix(c.words).slice(0,3).map(w=>({k:"word",es:w[0],en:w[1]})),...mix(c.find.cloze).map(gap),...build,...hear,...write]};
+// Pronunciation advice for a line, aimed at German and Russian speakers: [word, advice]. Words that were not understood come first.
+const SOUND=[[/rr|^r|[nls]r/i,"roll the r with several taps. Russian р is close; the German throat r is not."],[/[aeiouáéíóú]r[aeiouáéíóú]/i,"a single r is one quick tap with the tip of the tongue."],[/^h/i,"the h is silent."],[/ll/i,"ll sounds like the y in yes."],[/ñ/i,"ñ is one soft sound, like ny in canyon."],[/j|g[eiéí]/i,"a rough sound from the throat, like ch in German Bach or Russian х."],[/z|c[eiéí]/i,"th"],[/v/i,"v sounds the same as b. Use both lips, not your teeth."],[/[aeiouáéíóú]d[aeiouáéíóú]/i,"a soft d, close to th in this."],[/qu|gu[eiéí]/i,"the u is silent."],[/[áéíóú]/i,"put the stress on the vowel with the accent."],[/[aeiouáéíóú].*[^aeiouáéíóú]o$/i,"keep the last o a clear o. Russian would weaken it."],[/[aeiouáéíóú].*[^aeiouáéíóú]e$/i,"say the last e clearly, not like the weak e in German Katze."]];
+const tips=(line,missed,turn,spain)=>{const w=line.split(/\s+/).map(x=>x.replace(/[^\p{L}]/gu,"")).filter(Boolean),all=[];
+ for(const[re,t]of SOUND){const hit=w.filter(x=>re.test(x)),x=hit.find(y=>missed.includes(norm(y)))||hit[0];if(x)all.push([x,t==="th"?spain?"like th in think.":"like s in see.":t])}
+ for(let i=1;i<w.length;i++)if(/[aeiouáéíóú]$/i.test(w[i-1])&&/^h?[aeiouáéíóú]/i.test(w[i])){all.push([w[i-1]+" "+w[i],"run the two words together without a pause."]);break}
+ const bad=all.filter(a=>missed.includes(norm(a[0]))),rest=all.filter(a=>!bad.includes(a)),k=rest.length?turn%rest.length:0;return[...bad,...rest.slice(k),...rest.slice(0,k)].slice(0,bad.length>2?3:2)};
+// The version of a chapter closest to the wanted level; the first one wins a tie.
+const closest=(want,list)=>{const d=c=>Math.abs(LV.indexOf(c.level)-LV.indexOf(want));return list.reduce((a,b)=>d(b)<d(a)?b:a)};
+// Where to continue: the newer saved place, else the first step not done yet.
+const resume=(places,total,steps,done)=>{const p=places.filter(p=>p&&Number.isInteger(p.ch)&&p.ch>0&&p.ch<=total&&[...steps,"review","new"].includes(p.step)).sort((a,b)=>b.at-a.at)[0];if(p)return p;
+ for(let ch=1;ch<=total;ch++)for(const step of steps)if(!done(ch,step))return{ch,step};return{ch:total,step:"new"}};
+/*end*/
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const today=()=>{const d=new Date;return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const STEPS=[["listen","Listen"],["understand","Understand"],["discover","Discover"],["repeat","Repeat"],["talk","Talk"]];
+const VOICE={"":"buttery",Nico:"rounded",Alba:"airy",Carmen:"glassy",Julián:"buttery"};
+let S={ch:1,step:"listen",open:-1,hide:false,quiz:{},ex:null,card:null,ans:"",mem:false,rep:0,heard:"",chats:{},draft:"",said:"",aloud:true,wish:"",lvl:""};
+let moved=false,ready=false,pauseT,waiting=null,D=new Map,col,tts,dict,sample,audioOff=false,playing=false,paused=false,onDone=null,heard="",busy=false,sure=false;
+let loadedOk;const loaded=new Promise(r=>loadedOk=r);
+const pref=(k,v)=>{try{return v===undefined?localStorage.getItem("radio-"+k):localStorage.setItem("radio-"+k,v)}catch{return null}};
+const saved=id=>{let c;try{c=JSON.parse(D.get(id)?.json)}catch{}return valid(c)?c:null};
+// e-<n> is chapter n retold at another level, g-<n> a chapter Claude added.
+const chapters=()=>{const l=[...CHAPTERS];for(let n=l.length+1,c;c=saved("g-"+n);n++)l.push(c);return l.map((c,i)=>{const e=saved("e-"+(i+1));return closest(level(),[e&&{...e,own:true},EASY[i],c].filter(Boolean))})};
+// v is the level the course runs at; est is where the results point, offered as a switch so a chapter never changes under your hands.
+const level=()=>D.get("level")?.v||"A0",est=()=>D.get("level")?.est||level();
+const weak=()=>cards().filter(c=>c.miss&&(memory(c).s||0)<3).sort((a,b)=>b.miss-a.miss).slice(0,8).map(c=>c.es);
+const cur=()=>chapters()[S.ch-1];
+const cards=()=>[...D].filter(([k])=>k.startsWith("c-")).map(([id,c])=>({id,...c})).sort((a,b)=>a.at-b.at);
+const due=()=>cards().filter(c=>c.due<=today());
+const tell=t=>$("status").textContent=t||"";
+
+/* saving */
+async function put(id,data){await loaded;const old=D.get(id);data?D.set(id,data):D.delete(id);nav();
+ if(col)try{await(data?col.doc(id).set(data):col.doc(id).delete())}catch(e){old?D.set(id,old):D.delete(id);nav();tell("That could not be saved. Please try again.");throw e}}
+const cardId=es=>"c-"+norm(es).replace(/ /g,"-").slice(0,80);
+const addCard=async(es,en)=>{await loaded;const id=cardId(es);if(!D.has(id))await put(id,{es,en,due:today(),at:Date.now()})};
+// A mistake becomes a card, or brings the card it already has back today.
+const missed=async(es,en)=>{await loaded;const id=cardId(es),c=D.get(id);await put(id,{...grade(c||{es,en},1,today()),seen:1,at:Date.now()})};
+// One result per chapter, level and day, so repeating answers just seen does not count.
+async function record(ch,k,v){await loaded;const c=chapters()[ch-1],old=D.get("r-"+ch),res=old&&old.lvl===c.level&&old.day===today()?old:{lvl:c.level,day:today()};
+ if(k!=="feel"&&res[k]!==undefined)return;const now={...res,[k]:v};await put("r-"+ch,now);const n=nextLevel(est(),c.level,now);if(n!==est())await put("level",{v:level(),est:n});if(S.ch===ch)render()}
+
+/* audio */
+function sync(){const p=$("play"),q=$("pause");if(p)p.textContent=playing?"Stop":"Play the chapter";if(q){q.hidden=!playing||!tts;q.textContent=paused?"Continue":"Pause"}
+ for(const b of document.querySelectorAll("[data-say]"))b.disabled=audioOff;if(p)p.disabled=audioOff}
+const mark=i=>{for(const li of document.querySelectorAll(".story li"))li.classList.toggle("now",li.id==="l"+i)};
+function stop(){tts?tts.stop().catch(()=>{}):self.speechSynthesis?.cancel();if(waiting)tell("");waiting=null;playing=paused=false;mark(-1);sync()}
+function say(lines,pace){if(audioOff)return;tell("");const rate=pace||+$("rate").value,language=$("variant").value;
+ if(tts)return tts.speak(lines.map(l=>({text:l[1],voice:VOICE[l[0]]||"rounded",id:String(l[3]??"x")})),{language,rate}).catch(e=>{
+  if(e.code==="stopped")return;if(["not_granted","unavailable"].includes(e.code))audioOff=true;
+  tell({rate_limited:"The listening limit is reached for now. Try again later.",busy:"Stop the microphone first.",no_gesture:"Press Play again.",not_granted:"Reading aloud is switched off for this page."}[e.code]||"The audio failed. Try again.");sync()});
+ const sp=self.speechSynthesis;
+ // tts is undefined until the platform answers, which can take a minute, and null when it has no voice here.
+ if(!sp&&tts===undefined){waiting=lines;playing=true;sync();tell("The voice is still loading. It starts by itself.");return}
+ if(!sp){playing=false;sync();tell("The voice did not load here. Reload the page. If that does not help, open the link in Chrome instead of the Claude app.");return}
+ sp.cancel();playing=true;sync();
+ lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang=language;u.rate=rate;u.onstart=()=>mark(l[3]??-1);u.onend=()=>{if(i===lines.length-1){playing=false;mark(-1);sync()}};sp.speak(u)})}
+
+/* microphone */
+function micUi(on){const b=$("mic");if(b){b.classList.toggle("rec",on);b.textContent=on?"Stop and check":S.step==="talk"?"Speak":"Say it";if(on&&S.step==="talk")b.textContent="Stop and send"}}
+function mic(done){if(onDone){dict.stop().catch(()=>{});return}
+ const started=dict.start({language:$("variant").value});heard="";onDone=done;tell("");micUi(true);
+ started.catch(e=>{onDone=null;micUi(false);if(["not_granted","unavailable"].includes(e.code)){dict=null;render()}
+  if(e.code!=="stopped")tell({not_granted:"The microphone is not allowed here. You can still type.",unavailable:"Spoken Spanish is not available in this view. You can still type.",dismissed:"Press the button again and allow the microphone.",rate_limited:"The microphone is busy. Try again shortly."}[e.code]||"The microphone failed. Try again.")})}
+const micBtn=()=>`<button type="button" class="b p" id="mic" data-a="${dict?"mic":"keys"}">${S.step==="talk"?"Speak":"Say it"}</button>`;
+// Phones: the page gets no microphone there, but the keyboard's own dictation fills any text field.
+const micNote=()=>dict?"":`<p class="note">On a phone: press ${S.step==="talk"?"Speak":"Say it"}, then the microphone on the keyboard that opens. Set that keyboard to Spanish once.${S.step==="repeat"?" Your line is checked by itself when you finish it.":""}</p>`;
+
+/* Claude */
+const askErr=e=>{if(["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(e.code))sample=null;
+ tell({rate_limited:"Your Claude usage limit is reached for now. Try again later.",session_expired:"Please sign in to Claude again.",invalid_json:"The answer came back garbled. Please try again.",not_granted:"Claude is not allowed on this page, so conversation is off."}[e.code]||"Claude could not answer. Please try again.")};
+const region=()=>$("variant").value==="es-ES"?"Spain (use vosotros)":"Latin America (use ustedes, neutral Mexican vocabulary)";
+const str=x=>typeof x==="string"?x.trim():"",pairs=a=>Array.isArray(a)?a.filter(p=>Array.isArray(p)&&str(p[0])&&str(p[1])):[];
+const planOf=(c,n)=>{const p=c.talk.plan,b=PLAN[n-1],easy=["A0","A1"].includes(c.level);
+ if(str(p?.goal)&&Array.isArray(p.beats)&&p.beats.length>2&&p.beats.every(str)&&pairs(p.kit).length>2)return{goal:p.goal,beats:p.beats,kit:pairs(p.kit)};
+ return b?{goal:b.goal,beats:!easy&&b.beats2||b.beats,kit:easy?b.kit:b.kit2}:{goal:c.talk.scene,beats:["Answer the first question","Give a detail","Say what you think","Ask a question yourself","Agree on what happens next"],kit:c.words}};
+// A conversation is saved after every turn, so it survives a reload.
+const chatOf=n=>{if(S.chats[n]?.msgs)return S.chats[n];try{const k=JSON.parse(D.get("t-"+n)?.json);if(Array.isArray(k?.msgs)&&Array.isArray(k.done))return k}catch{}return{msgs:[],done:[],on:false,end:false}};
+async function send(){const text=S.draft.trim(),n=S.ch,c=cur(),who=c.talk.who,old=chatOf(n);if(!text||busy||!sample||old.end)return;
+ const p=planOf(c,n),lv=level(),turn=old.msgs.filter(m=>m.me).length+1,k={...old,on:true,msgs:[...old.msgs,{me:text}]};S.chats[n]=k;S.draft="";busy=true;stop();render();
+ const open=p.beats.map((b,i)=>({b,i})).filter(x=>!k.done.includes(x.i)),end=!open.length||turn>=12,about=str(D.get("me")?.about);
+ const ask=`You run a guided Spanish conversation for a learner who speaks German, English and Russian. You play ${who}, a character with a personality and opinions, and you also coach.
+Level: ${lv==="A0"?"below A1":"CEFR "+lv}, ${HOW[lv]}. Spanish from ${region()}.
+Story so far: ${chapters().slice(0,n).map(x=>x.sum).join(" ")}
+Scene: ${c.talk.scene}
+Goal of this conversation: ${p.goal}. Points in order:
+${p.beats.map((b,i)=>`${i}. ${b}${k.done.includes(i)?" (done)":""}`).join("\n")}
+Phrases the learner has just seen: ${p.kit.map(x=>x[0]).join("; ")}
+${about?`Known about the learner from earlier talks, do not ask for it again, build on it: ${about}`:""}
+${weak().length?`They keep forgetting, reuse one when it fits: ${weak().join("; ")}`:""}
+Conversation:
+${who}: ${c.talk.open}
+${k.msgs.map(m=>m.me?"Learner: "+m.me:who+": "+m.reply).join("\n")}
+
+The learner's text comes from speech recognition: ignore punctuation, capitals, accents and obvious mishearings. If they use German, English or Russian, put what they mean into Spanish.
+Do this for the learner's last message:
+1. "better": what they wanted to say, as one natural Spanish sentence at their level. Fix mistakes. If it was correct or only a word or two, make it a full sentence and add one small useful detail. Never change their meaning or invent facts about them: use … where a fact is missing.
+2. "mistake": true only if there was a real mistake in grammar or word choice. "why": one or two short English sentences on the mistake, or on what the better version adds. Point to German or Russian if that helps.
+3. "reply": stay in character. First react to what they said, with an opinion or a small piece of news from the story, then ask exactly ONE question. 2 or 3 short sentences. Never ask something already asked or answered above, and do not ask how they are. At most one follow-up on a point, then lead to the next open one${open[0]?` (now: ${open[0].b})`:""}.
+4. "help": three different ways to answer your question, short and at their level, with … where they fill in their own word.
+5. "done": numbers of all points covered so far, counting this message.
+6. "about": notes in English, under 60 words, on lasting facts the learner told about themselves, merged with what was known. Only what they said.
+${end?'This is the end: in "reply" say a warm goodbye that refers to something they said, with no question, and leave "help" empty.':""}
+Reply with only JSON: {"better":"","better_en":"","mistake":false,"why":"","reply":"","reply_en":"","help":[["Spanish","English"]],"done":[],"about":""}`;
+ try{const a=await sample.json(ask,{cache:false});if(!str(a?.reply))throw{code:"invalid_json"};
+  const me={me:text,better:str(a.better),better_en:str(a.better_en),mistake:a.mistake===true,why:str(a.why)};
+  const done=[...new Set([...k.done,...(Array.isArray(a.done)?a.done:[])])].filter(i=>Number.isInteger(i)&&p.beats[i]);
+  S.chats[n]={on:true,end,done,msgs:[...old.msgs,me,{reply:str(a.reply),en:str(a.reply_en),help:end?[]:pairs(a.help).slice(0,3)}]};
+  put("t-"+n,{json:JSON.stringify(S.chats[n])}).catch(()=>{});
+  if(str(a.about)&&str(a.about)!==about)put("me",{about:str(a.about).slice(0,600)}).catch(()=>{});
+  if(S.ch===n&&S.step==="talk"&&S.aloud)say([...(me.better?[["",plain(me.better)]]:[]),[who,str(a.reply)]])}
+ catch(e){S.chats[n]=old;S.draft=text;askErr(e)}
+ busy=false;if(S.step==="talk")render()}
+const plain=s=>s.replace(/…/g,"").trim();
+
+/* exercises */
+function round(){const c=cur(),key=[S.ch,c.level,c.title].join();if(S.ex?.key!==key){const list=exercises(c,Math.random);S.ex={key,ch:S.ch,list,n:list.length,i:0,tries:0,good:0,pick:[],fb:null,ai:null,bad:[]}}return S.ex}
+const opening=es=>`It starts with “${es.split(", ")[0].replace(/[¿¡]/g,"").split(" ").map(x=>x[0]+"…").join(" ")}”.`;
+async function exAnswer(giveUp){const x=round(),q=x.list[x.i];if(!q)return;
+ if(x.fb?.end){x.i++;x.tries=0;x.fb=x.ai=null;x.pick=[];S.ans="";stop();render();
+  if(x.i===x.list.length)record(x.ch,"cloze",x.good/x.n).catch(()=>{});return}
+ const said=q.k==="build"?x.pick.map(i=>q.tiles[i]).join(" "):S.ans.trim();if(!said&&!giveUp)return;
+ const j=giveUp?"wrong":judge(q.es,said);
+ if(j==="right"||q.k==="gap"&&norm(said)===norm(q.full)){if(!x.tries&&!q.again)x.good++;x.fb={end:true,ok:true,said};render();return}
+ x.tries=giveUp?2:x.tries+1;x.fb={end:x.tries>1,said,close:j==="close"};
+ if(x.tries===1&&sample&&["gap","build","write"].includes(q.k))coach(x,q,said);
+ const first=x.fb.end&&!q.again;if(first){x.list.push({...q,again:true});x.bad.push(q)}
+ render();if(first)await(q.k==="gap"?missed(q.full,`${q.ask} (${q.hint})`):missed(q.es,q.en))}
+// Claude explains the mistake. The hint is shown first, the full reason only with the answer.
+async function coach(x,q,said){const ai=x.ai={wait:true},f=cur().find;
+ try{const a=await sample.json(`A learner of Spanish (level ${level()}, speaks German, English and Russian) did an exercise.
+Grammar of the chapter: ${f.title}. ${f.text} ${f.warn}
+Task: ${q.k==="gap"?`fill the gap in "${q.ask}" (${q.hint})`:`say in Spanish: "${q.en}"`}
+Expected: ${q.es}
+Learner wrote: ${said}
+Ignore capitals, punctuation and accents. "ok": true only if the learner's answer is also fully correct Spanish for this task. "hint": one short English sentence that points to the mistake without giving the solution or any missing Spanish word. "why": one or two short English sentences that explain the rule behind the mistake, with a German or Russian parallel only if it is exact.
+Reply with only JSON: {"ok":false,"hint":"","why":""}`,{modelTier:"quick"});
+  Object.assign(ai,{hint:str(a?.hint),why:str(a?.why)});
+  if(a?.ok===true&&q.k!=="gap"&&S.ex===x&&x.ai===ai&&!x.fb?.end){if(!q.again)x.good++;x.fb={end:true,ok:true,said,other:true};ai.wait=false;if(S.step==="discover")render();return}
+ }catch(e){if(["not_granted","sampling_disabled"].includes(e.code))sample=null}
+ ai.wait=false;const o=$("coach");if(o&&S.ex===x&&x.ai===ai&&x.fb)o.textContent=coachText(x,q)}
+const coachText=(x,q)=>x.ai?.wait?"Looking at your answer…":x.fb.end?x.ai?.why||(q.k==="word"||q.k==="hear"?"":cur().find.text):x.ai?.hint||(q.k==="hear"?"Listen once more. The words in red do not fit.":q.k==="build"?"Two of the words do not belong in the sentence.":opening(q.es));
+const marks=(said,es)=>compare(said,es).map(([w,ok])=>`<span class="${ok?"hit":"miss"}">${esc(w)}</span>`).join(" ");
+const field=(end,label)=>`<form id="ansf"><label for="ans">${label}</label><input id="ans" data-d="ans" lang="es" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(S.ans)}" ${end?"readonly":""}><p id="heard" aria-live="polite"></p><div class="row"><button class="b ${end?"p":""}" id="anscheck">${end?"Next":"Check"}</button>${end?"":`${micBtn()}<button type="button" class="b" id="skip" data-a="skip">I don't know</button>`}</div></form>`;
+// Right, with a word on accents: the check itself ignores them, because speech and phone keyboards often drop them.
+const right=(said,es)=>{const l=s=>s.toLowerCase().replace(/[^\p{L} ]/gu,""),t=es.split(", ").find(e=>norm(e)===norm(said))||es;return es.includes("…")||l(said)===l(t)?"Right.":`Right. Mind the spelling: ${t}`};
+
+/* cards */
+const when=n=>n<=0?"today":n===1?"tomorrow":n<60?`in ${n} days`:n<360?`in ${Math.round(n/30)} months`:"in a year",inDays=n=>`It comes back ${when(n)}.`;
+// Every card stays here to look up. Well-known ones are only asked less often.
+const LIST=all=>all.length?`<details class="box" id="allcards" style="margin-top:18px"><summary>Look up all ${all.length} cards</summary><label for="find">Search</label><input id="find" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><ul class="words">${all.sort((a,b)=>a.es.replace(/^[^\p{L}]+/u,"").localeCompare(b.es.replace(/^[^\p{L}]+/u,""),"es")).map(c=>`<li data-find="${esc(norm(c.es+" "+c.en))}"><button type="button" class="w" id="l-${esc(c.id)}" lang="es" data-say data-a="word" data-v="${esc(plain(c.es))}">${esc(c.es)}</button><span>${esc(c.en)}<br><small>${c.seen?when(c.due-today()):"new"}</small></span></li>`).join("")}</ul></details>`:"";
+function card(){if(!S.card){const c=due()[0];if(c)S.card={c,tries:0,fb:null}}return S.card}
+async function cardAnswer(giveUp){const k=card();if(!k)return;if(k.fb?.end){S.card=null;S.ans="";stop();render();return}
+ const{id,...c}=k.c,said=S.ans.trim();if(!said&&!giveUp)return;
+ const gap=gapOf(c.en,c.es);let j=giveUp?"wrong":judge(c.es,said),next;if(gap&&norm(gap)===norm(said))j="right";
+ if(!c.seen){if(j==="right"||giveUp)next={...c,seen:1}}
+ else if(j==="right"){next=grade(c,!k.tries?3:k.slip?2:1,today());next.due=today()+wait(next.s)} // found after a hint: forgotten, but enough for today
+ else if(giveUp||k.tries)next=grade(c,1,today());
+ k.fb={end:!!next,ok:j==="right",said,close:j==="close",days:next?next.due-today():0};if(!next){k.tries++;k.slip=j==="close"}
+ render();if(next){if(S.aloud)say([["",c.es]]);await put(id,{...next,at:Date.now()})}}
+
+async function explain(i){const l=cur().lines[i],out=$("why");if(!sample)return;out.textContent="Thinking…";
+ try{await sample(`Explain this Spanish sentence to a learner who speaks German, English and Russian: "${l[1]}". In English, under 90 words, plain text without Markdown. Cover the verb forms and any idiom, and point to a German or Russian parallel only if it is exact.`,{onText:({text})=>{out.textContent=text}})}catch(e){out.textContent="";askErr(e)}}
+const HOW={A0:"first steps: present tense only, main clauses of 3 to 8 words, the few hundred most common words, key words repeated",A1:"short sentences, mostly present tense, everyday words",A2:"simple past tenses allowed, short linked sentences",B1:"all past tenses, common subjunctive, natural connected speech",B2:"rich vocabulary, idioms, longer sentences, full range of tenses"};
+async function make(id,lvl,wait,task){if(busy||!sample)return;busy=true;render();tell(wait);const n=+id.slice(2),w=weak();
+ try{const c=await sample.json(`${task}
+The learner speaks German, English and Russian. Level: CEFR ${lvl==="A0"?"below A1":lvl}, ${HOW[lvl]}. Keep strictly to this level.
+${w.length?`Reuse these words or phrases the learner keeps forgetting, where they fit: ${w.join("; ")}.`:""}
+Spanish from ${region()}. 14 to 18 lines. Compare the grammar pattern with German and Russian honestly, and put any mismatch in warn. Every answer to a question must be stated in the story, in a sentence copied exactly. Each cloze has exactly one right answer.
+Reply with only JSON in exactly the shape of this example (empty speaker means narrator; quiz is [question, options, index of the right option, sentence that proves it]; rows are [Spanish, German, Russian, English]; cloze is [sentence with ___, answer, hint]; talk.who is the character the learner will speak with; talk.plan is the goal of that conversation, five points in English it moves through, each different and tied to this chapter, and seven phrases [Spanish, English] the learner will need):
+${JSON.stringify({...CHAPTERS[2],talk:{...CHAPTERS[2].talk,plan:{goal:PLAN[2].goal,beats:PLAN[2].beats2,kit:PLAN[2].kit2}}})}`,{cache:false});
+  if(!valid(c))throw{code:"invalid_json"};c.level=lvl;await put(id,{json:JSON.stringify(c)});fresh(n);busy=false;go(n,"listen");return true}
+ catch(e){busy=false;if(e.code)askErr(e);render()}}
+// Answers belong to one version of a chapter.
+function fresh(n){S.ex=null;for(const k in S.quiz)if(k.startsWith(n+"-"))delete S.quiz[k]}
+async function write(){const l=chapters(),n=l.length+1;
+ if(await make("g-"+n,S.lvl||level()||"A2","Writing the next chapter. This can take a minute or two.",`Write chapter ${n} of an original Spanish story.
+Story so far: ${l.map((c,i)=>`${i+1}. ${c.title}: ${c.sum}`).join("\n")}
+Last chapter: ${l.at(-1).lines.map(x=>(x[0]?x[0]+": ":"")+x[1]).join("\n")}
+${S.wish.trim()?`The learner would like: ${S.wish.trim()}`:"Move the story forward with a small surprise."}
+Short natural dialogue, end on a question or a cliffhanger. Build the chapter around one useful new grammar pattern. Patterns already done: ${l.map(c=>c.find.title).join("; ")}.`))S.wish=""}
+const adapt=()=>{const c=cur();return make("e-"+S.ch,level(),"Retelling this chapter for your level. This can take a minute or two.",`Retell this chapter of a Spanish story at another level. Keep the same events, speakers, title and sum. Keep its grammar pattern if it suits the level, otherwise choose one that does. The chapter:
+${JSON.stringify(c)}`)};
+
+/* views */
+function nav(){const l=chapters(),n=due().length,done=S.ch?STEPS.filter(([k])=>D.has(`s-${S.ch}-${k}`)).length:0;
+ const dial=$("dial"),x=dial.scrollLeft,f=document.activeElement?.id;
+ dial.innerHTML=l.map((c,i)=>`<button id="d${i+1}" data-a="ch" data-v="${i+1}" ${S.ch===i+1?'aria-current="true"':""}><b>${i+1}</b>${esc(c.title)}</button>`).join("")+`<button id="dnew" data-a="new" ${S.step==="new"?'aria-current="true"':""}><b>+</b>New chapter</button>`;dial.scrollLeft=x;
+ $("keys").innerHTML=STEPS.map(([k,t])=>{const on=D.has(`s-${S.ch}-${k}`);return`<button class="key" id="k-${k}" data-a="step" data-v="${k}" ${S.step===k?'aria-current="step"':""}><i class="${on?"on":""}"></i>${t}${on?'<span class="sr"> done</span>':""}</button>`}).join("")+`<button class="key" id="k-review" data-a="step" data-v="review" ${S.step==="review"?'aria-current="step"':""}><i class="${n?"on":""}"></i>Cards ${n||""}</button>`;
+ $("today").textContent=S.ch?`Chapter ${S.ch}: ${done} of 5 steps done. ${n} ${n===1?"card":"cards"} to review today.`:"";$("mylvl").value=level();if(/^[dk]/.test(f||""))$(f)?.focus({preventScroll:true})}
+const advice=()=>{const c=cur(),v=level(),e=est(),up=LV.indexOf(e)>LV.indexOf(v),off=busy?"disabled":"";let t="",b="";
+ if(e!==v){t=`<b>${up?"You are ready for more.":"This level is hard for you right now."}</b> Your results point to ${e}.`;b=`<button class="b p" id="setlv" data-a="setlv" data-v="${e}" ${off}>Switch to ${e}</button>`}
+ else if(c.level!==v&&sample){t=`This chapter is ${esc(c.level)}, your level is ${v}. Claude can retell it for you.`;b=`<button class="b p" id="adapt" data-a="adapt" ${off}>${busy?"Writing…":`Retell it at ${v}`}</button>`}
+ else if(c.own)t="Claude retold this chapter for your level.";
+ return t?`<div class="box" style="margin:18px 0"><p>${t}</p><div class="row">${b}${c.own?`<button class="b" id="orig" data-a="orig" ${off}>Use the built-in version</button>`:""}</div></div>`:""};
+const FEEL=[["Very little",.1],["About half",.5],["Almost everything",1]];
+const feel=()=>{const x=D.get("r-"+S.ch),v=x?.lvl===cur().level&&x.day===today()?x.feel:undefined;return`<h3 id="fq">How much did you understand?</h3><div class="row" role="group" aria-labelledby="fq">${FEEL.map(([t,n],i)=>`<button class="b ${v===n?"p":""}" id="f${i}" data-a="feel" data-v="${n}" aria-pressed="${v===n}">${t}</button>`).join("")}</div>`};
+const END=()=>`${advice()}<div class="row end"><button class="b p" id="done" data-a="done">${S.step==="talk"?"Finish this chapter":"Done, next step"}</button></div>`;
+const shadow=()=>cur().lines.filter(l=>l[1].length>11&&l[1].length<75&&!NUM.test(l[1]));
+const V={
+listen(){const c=cur();return`<h2>${esc(c.title)}</h2><p>Level ${esc(c.level)}. Listen once with the text hidden, then again while reading. Choose a sentence for its meaning.</p>
+<div class="row"><button class="b p" id="play" data-a="play">Play the chapter</button><button class="b" id="pause" data-a="pause" hidden>Pause</button><button class="b" id="hide" data-a="hide" aria-pressed="${S.hide}">${S.hide?"Show the text":"Hide the text"}</button></div>
+<div class="two"><ol class="story ${S.hide?"hide":""}">${c.lines.map((l,i)=>`<li id="l${i}"><button id="o${i}" data-a="open" data-v="${i}" aria-expanded="${S.open===i}" ${S.hide?'aria-label="Hidden sentence"':""}>${l[0]?`<small>${esc(l[0])}</small>`:""}<span class="es" lang="es">${esc(l[1])}</span></button>${S.open===i?`<div class="more"><p>${esc(l[2])}</p><div class="row"><button class="b" id="say1" data-say data-a="say1" data-v="${i}">Hear it</button><button class="b" id="from" data-say data-a="from" data-v="${i}">Play from here</button><button class="b" id="lost" data-a="lost" data-v="${i}" ${D.has(cardId(l[1]))?"disabled":""}>${D.has(cardId(l[1]))?"In your cards":"Practise this sentence"}</button>${sample?`<button class="b" id="exp" data-a="explain" data-v="${i}">Explain the grammar</button>`:""}</div><p id="why" aria-live="polite"></p></div>`:""}</li>`).join("")}</ol>
+<aside class="side"><h3>Words in this chapter</h3><ul class="words">${c.words.map(w=>`<li><b lang="es">${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join("")}</ul><div class="row"><button class="b" id="addw" data-a="addw" ${c.words.every(w=>D.has(cardId(w[0])))?"disabled":""}>${c.words.every(w=>D.has(cardId(w[0])))?"In your cards":"Add to my cards"}</button></div></aside></div>${feel()}${END()}`},
+understand(){const c=cur();return`<h2>What happened?</h2><p>Answer from memory. The sentence that proves it appears afterwards, and goes to your cards if you missed it.</p>${c.quiz.map((q,i)=>{const a=S.quiz[S.ch+"-"+i];return`<fieldset><legend lang="es">${esc(q[0])}</legend>${q[1].map((o,j)=>`<button class="opt ${a!==undefined?j===q[2]?"ok":j===a?"no":"":""}" id="q${i}-${j}" lang="es" data-a="quiz" data-v="${i}-${j}" ${a!==undefined?"disabled":""}>${esc(o)}${a===undefined?"":j===q[2]?'<span class="sr"> (right answer)</span>':j===a?'<span class="sr"> (your answer, wrong)</span>':""}</button>`).join("")}${a!==undefined?`<p lang="es">${esc(q[3])}</p>`:""}</fieldset>`}).join("")}<div class="row"><button class="b" id="again" data-a="requiz">Clear my answers</button></div>${END()}`},
+discover(){const f=cur().find,x=round(),q=x.list[x.i],fb=x.fb,top=`<h2>${esc(f.title)}</h2><p>${esc(f.text)}</p><div class="ex">${f.rows.map(a=>`<div><b lang="es">${esc(a[0])}</b><span lang="de">${esc(a[1])}</span><span lang="ru">${esc(a[2])}</span><span class="note">${esc(a[3])}</span></div>`).join("")}</div><p>${esc(f.warn)}</p>`;
+ if(!q)return`${top}<div class="box"><h3 style="margin-top:0">${x.good} of ${x.n} right at the first try</h3>${x.bad.length?`<p>These are now in your cards:</p><ul class="words">${x.bad.map(b=>`<li><b lang="es">${esc(b.full||b.es)}</b><span>${esc(b.k==="gap"?b.hint:b.en)}</span></li>`).join("")}</ul>`:"<p>No mistakes in this round.</p>"}<div class="row"><button class="b" id="again" data-a="exagain">Another round with new sentences</button></div></div>${END()}`;
+ const ask={word:["Say this word in Spanish",q.en],gap:["Fill the gap",q.ask],build:["Put the sentence together. Two words do not belong.",q.en],hear:["Write what you hear",""],write:["Write the whole sentence in Spanish",q.en]}[q.k];
+ return`${top}<h3>Practice</h3><progress value="${x.i}" max="${x.list.length}" aria-label="Progress"></progress><p class="note">${x.i+1} of ${x.list.length}${q.again?", again because you missed it":""}</p>
+<div class="box"><p>${ask[0]}</p>${ask[1]?`<p class="big" ${q.k==="gap"?'lang="es"':""}>${esc(ask[1])}</p>`:""}${q.k==="gap"?`<p class="note">${esc(q.hint)}</p>`:""}${q.de?`<p class="note"><span lang="de">${esc(q.de)}</span><br><span lang="ru">${esc(q.ru)}</span></p>`:""}
+${q.k==="hear"?'<div class="row"><button class="b p" id="exhear" data-say data-a="exhear">Play</button><button class="b" id="exslow" data-say data-a="exhear" data-v="slow">Slower</button></div>':""}
+${q.k==="build"?`<div class="tiles out" lang="es" aria-label="Your sentence">${x.pick.map((i,p)=>`<button id="p${p}" data-a="unpick" data-v="${p}" ${fb?.end?"disabled":""}>${esc(q.tiles[i])}</button>`).join("")}</div>${fb?.end?"":`<div class="tiles" lang="es">${q.tiles.map((t,i)=>`<button id="t${i}" data-a="pick" data-v="${i}" ${x.pick.includes(i)?"disabled":""}>${esc(t)}</button>`).join("")}</div>`}`:""}
+${fb?`<div class="fb ${fb.ok?"ok":"bad"}" role="status"><p><b>${fb.ok?fb.other?"Also correct.":q.k==="build"?"Right.":esc(right(fb.said,q.k==="gap"&&norm(fb.said)===norm(q.full)?q.full:q.es)):fb.end?"Not quite.":fb.close?"Almost. One letter or the article is off.":"Not yet. Try once more."}</b></p>${!fb.ok&&fb.said?q.k==="word"||q.k==="gap"?`<p>You wrote “${esc(fb.said)}”.</p>`:`<p lang="es">${marks(fb.said,q.es)}</p>`:""}${fb.end&&(!fb.ok||fb.other)?`<p>${fb.other?"The story says":"Answer"}: <b lang="es">${esc(q.full||q.es)}</b></p>`:""}${fb.ok?"":`<p id="coach">${esc(coachText(x,q))}</p>`}</div>`:""}
+${q.k==="build"?`<div class="row"><button class="b p" id="anscheck" data-a="answer">${fb?.end?"Next":"Check"}</button>${fb?.end?"":`<button class="b" id="skip" data-a="skip">I don't know</button>`}</div>`:field(fb?.end,q.k==="hear"?"What do you hear?":"Your answer")}</div>${END()}`},
+repeat(){const l=shadow(),i=S.rep%l.length,x=l[i],r=S.heard?compare(x[1],S.heard):null,bad=r?r.filter(w=>!w[1]).map(w=>norm(w[0])):[],hide=S.mem&&!r;return`<h2>Say it like them</h2><p>${S.mem?"Now from memory: say the line in Spanish without seeing it.":"Hear the line, then say it straight away with the same rhythm. Tap a word to hear it slowly."}</p><div class="box"><span class="who">${esc(x[0]||"Narrator")}, line ${i+1} of ${l.length}${S.mem?", from memory":""}</span>
+${hide?"":`<p class="big" lang="es">${(r||x[1].split(/\s+/).map(w=>[w])).map(([w,ok],j)=>`<button class="w ${r?ok?"hit":"miss":""}" id="w${j}" data-say data-a="word" data-v="${esc(w)}">${esc(w)}</button>`).join(" ")}</p>`}<p class="${hide?"big":""}">${esc(x[2])}</p>
+<div class="row"><button class="b" id="hear" data-say data-a="hear">Hear it</button>${micBtn()}<button type="button" class="b" id="next" data-a="next">Next line</button></div>${dict?"":`<form id="saidf"><label for="said">Your turn</label>${micNote()}<input id="said" data-d="said" lang="es" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(S.said)}"><div class="row"><button class="b" id="saidgo">Check</button></div></form>`}<p id="heard" aria-live="polite">${r?`Understood ${r.length-bad.length} of ${r.length} words. Heard: “${esc(S.heard)}”`:""}</p>
+${r?`<div class="fb ${bad.length?"bad":"ok"}"><p>${bad.length?"The red words were not understood. Tap each one, listen, and say the line again.":S.mem?"You said it from memory. That is the real test.":"Every word was understood. Now make it harder: say it without the text."}</p>${!bad.length&&!S.mem?'<div class="row"><button class="b p" id="mem" data-a="mem">Say it from memory</button></div>':""}</div>`:""}
+${hide?"":`<h3>${r?"Sound more natural":"Listen for this"}</h3>${tips(x[1],bad,S.rep,$("variant").value==="es-ES").map(([w,t])=>`<p class="tip"><b lang="es">${esc(w)}</b>: ${esc(t)}</p>`).join("")}`}</div>
+<p class="note" style="margin-top:14px">Speech recognition guesses words from the context, so 100% means you were understood, not that your accent is perfect. The tips come from the text of the line, not from your recording.</p>${END()}`},
+talk(){const c=cur(),t=c.talk,p=planOf(c,S.ch),k=chatOf(S.ch),L=k.msgs,help=k.end||busy?[]:L.length?L.at(-1).help||[]:p.kit.slice(0,3),head=`<h2>Talk with ${esc(t.who)}</h2><p>${esc(t.scene)}</p>`,has=a=>a.every(x=>D.has(cardId(x)));
+ if(!sample)return`${head}<p class="box">${sample===null?"Conversation needs Claude. Open this page signed in on claude.ai and allow it when asked.":"Connecting to Claude…"}</p>${END()}`;
+ const list=(id,a)=>`<ul class="words">${a.map((x,i)=>`<li><button type="button" class="w" id="${id}${i}" lang="es" data-say data-a="${id}" data-v="${i}">${esc(x[0])}</button><span>${esc(x[1])}</span></li>`).join("")}</ul>`,known=has(p.kit.map(x=>x[0]));
+ const kit=`${list("kit",p.kit)}<div class="row"><button class="b" id="addkit" data-a="addkit" ${known?"disabled":""}>${known?"In your cards":"Add to my cards"}</button></div>`,goals=`<ol class="goals">${p.beats.map((b,i)=>`<li class="${k.done.includes(i)?"ok":""}">${esc(b)}${k.done.includes(i)?" ✓":""}</li>`).join("")}</ol>`;
+ if(!k.on)return`${head}<div class="two"><div><h3>${esc(p.goal)}</h3><p>The conversation moves through these points:</p>${goals}<p>After each answer you get a better version of what you said, then a new question. If a word is missing, use German, English or Russian.</p><div class="row"><button class="b p" id="begin" data-a="begin">Start the conversation</button></div></div><div class="side"><h3>Learn these phrases first</h3><p class="note">Tap to hear, then say it aloud.</p>${kit}</div></div>${END()}`;
+ const keep=L.filter(m=>m.better),kept=has(keep.map(m=>m.better)),sub='style="color:inherit;border-color:currentColor"';
+ return`${head}<details class="box" style="margin-bottom:12px"><summary><b>${esc(p.goal)}</b>: ${k.done.length} of ${p.beats.length} points</summary>${goals}</details><details class="box" style="margin-bottom:18px"><summary>Useful phrases</summary>${kit}</details>
+<div class="chat"><div class="m"><span class="who">${esc(t.who)}</span><p lang="es">${esc(t.open)}</p><details><summary>Translation</summary>${esc(t.en)}</details><div class="row"><button class="b" id="m-open" data-say data-a="mopen">Hear it</button></div></div>
+${L.map((m,i)=>m.me?`<div class="m me"><p>${esc(m.me)}</p>${m.better?`<div class="fix"><b>${m.mistake?"Correct":"Even better"}: <span lang="es">${esc(m.better)}</span></b><p>${esc(m.better_en)}</p><p>${esc(m.why)}</p><div class="row"><button class="b" ${sub} id="h${i}" data-say data-a="bhear" data-v="${i}">Hear it</button><button class="b" ${sub} id="s${i}" data-a="savefix" data-v="${i}" ${has([m.better])?"disabled":""}>${has([m.better])?"In your cards":"Save as a card"}</button></div></div>`:""}</div>`:`<div class="m"><span class="who">${esc(t.who)}</span><p lang="es">${esc(m.reply)}</p><details><summary>Translation</summary>${esc(m.en)}</details><div class="row"><button class="b" id="m${i}" data-say data-a="mhear" data-v="${i}">Hear it</button></div></div>`).join("")}${busy?`<p class="m">${esc(t.who)} is thinking…</p>`:""}</div>
+${k.end?`<div class="box" style="margin-top:18px"><h3 style="margin-top:0">You can say this now</h3><ul class="words">${keep.map(m=>`<li><b lang="es">${esc(m.better)}</b><span>${esc(m.better_en)}</span></li>`).join("")}</ul><div class="row"><button class="b p" id="addall" data-a="addall" ${kept?"disabled":""}>${kept?"In your cards":"Add all to my cards"}</button><button class="b" id="restart" data-a="restart">Talk again</button></div></div>`
+:`<form id="say" style="max-width:820px;margin-top:18px">${help.length?`<details ${["A0","A1"].includes(level())?"open":""}><summary>Ways to answer</summary>${list("help",help)}</details>`:""}<label for="draft">Your answer</label>${micNote()}<textarea id="draft" data-d="draft" rows="2" lang="es">${esc(S.draft)}</textarea><p id="heard" aria-live="polite"></p><div class="row">${micBtn()}<button class="b" id="send" ${busy?"disabled":""}>Send</button><label><input type="checkbox" id="aloud" data-d="aloud" style="width:20px;min-height:20px;vertical-align:middle" ${S.aloud?"checked":""}> Read replies aloud</label>${L.length?'<button type="button" class="b" id="restart" data-a="restart">Start over</button>':""}</div></form>`}${END()}`},
+review(){const all=cards(),left=due().length,k=card();if(!k)return`<h2>${all.length?"Nothing due today":"No cards yet"}</h2><p>${all.length?`You have ${all.length} cards, ${all.filter(c=>(memory(c).s||0)>=21).length} of them well known. The next one comes back ${when(Math.min(...all.map(x=>x.due))-today())}.`:"Add the words of a chapter from the Listen step, or save a sentence from a conversation. Mistakes come here by themselves. The app works out for every card when you are about to forget it and asks you then: after a few days at first, later after weeks and months, at least once a year."}</p><div class="row"><button class="b p" id="k2" data-a="step" data-v="listen">Go to the story</button></div>${LIST(all)}`;
+ const c=k.c,fb=k.fb,intro=!c.seen,gap=gapOf(c.en,c.es);
+ return`<h2>${intro?"New card":"Say it in Spanish"}</h2><p>${left} to go. ${intro?"Listen, then type or say it once. Later you are asked without seeing it.":gap?"Type or say the missing word or the whole sentence.":"Type or say the answer. The result decides when the card comes back."}</p><div class="box"><p class="big">${esc(c.en)}</p>${intro||fb?.end?`<p class="big" lang="es" style="color:var(--sea)">${esc(c.es)}</p><div class="row"><button class="b" id="chear" data-say data-a="chear">Hear it</button></div>`:""}
+${fb?`<div class="fb ${fb.ok?"ok":"bad"}" role="status"><p><b>${fb.ok?esc(right(fb.said,gap&&norm(gap)===norm(fb.said)?gap:c.es)):fb.end?intro?"Skipped.":"Not known yet.":fb.close?"Almost. One letter or the article is off. Try again.":"Not yet. Try once more."}</b></p>${!fb.ok&&fb.said?`<p>You wrote: <span lang="es">${marks(fb.said,c.es)}</span></p>`:""}${fb.end?`<p>${intro?"You will be asked for it later today.":inDays(fb.days)}</p>`:intro?"":`<p>${esc(opening(gap||c.es))}</p>`}</div>`:""}
+${field(fb?.end,"Your answer")}${dict||fb?.end?"":micNote()}</div>${LIST(all)}`},
+new(){const l=chapters(),g=l.length>CHAPTERS.length;return`<h2>Write the next chapter</h2><p>Claude continues the story after “${esc(l.at(-1).title)}” with new audio, questions, one new grammar pattern and a conversation.</p>${sample?`<div class="box" style="max-width:640px"><label for="lvl">Level</label><div class="row"><select id="lvl" data-d="lvl">${LV.map(x=>`<option value="${x}" ${(S.lvl||level()||"A2")===x?"selected":""}>${x==="A0"?"A0, first steps":x}</option>`).join("")}</select></div>${level()?`<p class="note">Your level is ${level()}.</p>`:""}<label for="wish">What should happen? (optional)</label><textarea id="wish" data-d="wish" rows="2" placeholder="Alba invites everyone to dinner">${esc(S.wish)}</textarea><div class="row"><button class="b p" id="write" data-a="write" ${busy?"disabled":""}>${busy?"Writing…":"Write it"}</button>${g?`<button class="b" id="gdel" data-a="gdel" ${busy?"disabled":""}>${sure?`Yes, delete chapter ${l.length}`:`Delete chapter ${l.length}`}</button>`:""}</div></div><p class="note" style="margin-top:14px">Written by AI, so a mistake can slip in. If a sentence looks odd, ask for the grammar.</p>`:`<p class="box">${sample===null?"This needs Claude. Open the page signed in on claude.ai.":"Connecting to Claude…"}</p>`}`}};
+function render(){const f=document.activeElement?.id;$("panel").innerHTML=V[S.step]();nav();sync();if(f&&document.activeElement===document.body)$(f)?.focus({preventScroll:true})}
+// The place is kept in this browser for a quick start and with the progress for other devices.
+const local=()=>{try{return JSON.parse(pref("pos"))}catch{return null}};
+function keep(){moved=true;const p={ch:S.ch,step:S.step,rep:S.rep,at:Date.now()};pref("pos",JSON.stringify(p));if(ready&&col)D.set("pos",p),col.doc("pos").set(p).catch(()=>{})}
+const place=p=>{S={...S,ch:p.ch,step:p.step,rep:p.rep||0}};
+function go(ch,step){stop();if(onDone){onDone=null;dict?.stop().catch(()=>{})}S={...S,want:0,ch,step,open:-1,heard:"",said:"",ans:"",card:null,mem:false,rep:step==="repeat"&&S.step!=="repeat"?0:S.rep,draft:ch===S.ch?S.draft:""};sure=false;tell("");render();keep();$("d"+ch)?.scrollIntoView({block:"nearest",inline:"nearest"})}
+
+const A={
+ch:v=>go(+v,["new","review"].includes(S.step)?"listen":S.step),step:v=>go(S.ch,v),new:()=>go(S.ch,"new"),
+play(){playing?stop():say(cur().lines.map((l,i)=>[...l,i]))},pause(){(paused?tts.resume():tts.pause()).catch(()=>{})},
+hide(){S.hide=!S.hide;render()},open(v){S.open=S.open===+v?-1:+v;render()},
+say1:v=>say([[...cur().lines[v],+v]]),from:v=>say(cur().lines.map((l,i)=>[...l,i]).slice(+v)),explain:v=>explain(+v),
+async addw(){for(const[es,en]of cur().words)await addCard(es,en);render()},
+async quiz(v){const[i,j]=v.split("-").map(Number),ch=S.ch,c=cur(),q=c.quiz[i];S.quiz[ch+"-"+i]=j;render();
+ const a=c.quiz.map((x,k)=>S.quiz[ch+"-"+k]);if(a.every(x=>x!==undefined))record(ch,"quiz",a.filter((x,k)=>x===c.quiz[k][2]).length/a.length).catch(()=>{});
+ const l=j!==q[2]&&c.lines.find(x=>norm(x[1]).includes(norm(q[3])));if(l)await missed(l[1],l[2])},requiz(){cur().quiz.forEach((_,i)=>delete S.quiz[S.ch+"-"+i]);render()},
+answer:()=>S.step==="review"?cardAnswer():exAnswer(),skip:()=>S.step==="review"?cardAnswer(true):exAnswer(true),
+pick(v){const x=S.ex;x.pick.push(+v);x.fb=null;render()},unpick(v){S.ex.pick.splice(+v,1);S.ex.fb=null;render()},
+exhear:v=>say([["",S.ex.list[S.ex.i].es]],v?.7:0),exagain(){S.ex=null;S.ans="";render()},
+feel:v=>record(S.ch,"feel",+v),async lost(v){const l=cur().lines[v];await missed(l[1],l[2]);render()},
+async setlv(v){await put("level",{v});S={...S,quiz:{},ex:null,lvl:""};go(S.ch,["new","review"].includes(S.step)?S.step:"listen")},
+adapt,async orig(){const n=S.ch;await put("e-"+n,null);fresh(n);go(n,"listen")},
+hear(){const l=shadow();say([l[S.rep%l.length]])},next(){stop();S.rep++;S.heard=S.said="";S.mem=false;render();keep()},mem(){stop();S.mem=true;S.heard=S.said="";render()},word:v=>say([["",v]],.7),
+said(){const t=S.said.trim();if(!t)return;S.heard=t;S.said="";document.activeElement?.blur();render()},
+keys(){stop();$({talk:"draft",repeat:"said"}[S.step]||"ans")?.focus()},
+mic(){if(!onDone)stop();const talk=S.step==="talk";mic((t,why)=>{if(talk){S.draft=(S.draft+" "+t).trim();render();if(why==="stopped"&&t)send()}else if(!t)tell("Nothing was heard. Try again.");else if(S.step==="repeat"){S.heard=t;render()}else{S.ans=t;Promise.resolve(A.answer()).catch(()=>{})}})},
+mopen:()=>say([[cur().talk.who,cur().talk.open]]),mhear:v=>say([[cur().talk.who,chatOf(S.ch).msgs[v].reply]]),bhear:v=>say([["",plain(chatOf(S.ch).msgs[v].better)]]),
+kit:v=>say([["",plain(planOf(cur(),S.ch).kit[v][0])]]),help(v){const L=chatOf(S.ch).msgs;say([["",plain((L.length?L.at(-1).help:planOf(cur(),S.ch).kit)[v][0])]])},
+async addkit(){for(const[es,en]of planOf(cur(),S.ch).kit)await addCard(es,en);render()},async addall(){for(const m of chatOf(S.ch).msgs)if(m.better)await addCard(m.better,m.better_en||m.me);render()},
+begin(){S.chats[S.ch]={...chatOf(S.ch),on:true};render();if(S.aloud)A.mopen()},
+async savefix(v){const m=chatOf(S.ch).msgs[v];await addCard(m.better,m.better_en||m.me);render()},
+async restart(){if(busy)return;stop();const n=S.ch;delete S.chats[n];if(D.has("t-"+n))await put("t-"+n,null);render()},
+chear:()=>say([["",S.card.c.es]]),
+write,async gdel(){if(!sure){sure=true;render();return}const n=chapters().length;for(const[k]of STEPS)if(D.has(`s-${n}-${k}`))await put(`s-${n}-${k}`,null);delete S.chats[n];for(const k of["e-","r-","t-","g-"])if(D.has(k+n))await put(k+n,null);fresh(n);go(Math.min(S.ch,n-1),"new")},
+async done(){const{ch,step}=S,i=STEPS.findIndex(s=>s[0]===step),last=i===STEPS.length-1;put(`s-${ch}-${step}`,{day:today()}).catch(()=>{});
+ last?ch<chapters().length?go(ch+1,"listen"):go(ch,"new"):go(ch,STEPS[i+1][0]);scrollTo({top:0})}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)Promise.resolve(A[b.dataset.a](b.dataset.v)).catch(()=>{})});
+document.addEventListener("submit",e=>{e.preventDefault();Promise.resolve({say:send,saidf:A.said,ansf:A.answer}[e.target.id]?.()).catch(()=>{})});
+document.addEventListener("input",e=>{const t=e.target,k=t.dataset.d;if(t.id==="find")for(const l of document.querySelectorAll("#allcards li"))l.hidden=!l.dataset.find.includes(norm(t.value));if(k)S[k]=t.type==="checkbox"?t.checked:t.value;
+ // A spoken line needs no Check button: it is checked after a short pause once it is as long as the target.
+ if(k==="said"){clearTimeout(pauseT);const l=shadow(),n=s=>norm(s).split(" ").length;if(n(t.value)>=n(l[S.rep%l.length][1]))pauseT=setTimeout(()=>{if(S.step==="repeat")A.said()},1500)}});
+$("mylvl").innerHTML=LV.map(x=>`<option value="${x}">${x==="A0"?"A0, first steps":x}</option>`).join("");$("mylvl").addEventListener("change",e=>A.setlv(e.target.value).catch(()=>{}));
+for(const k of["variant","rate"]){const v=pref(k);$(k).value=v&&[...$(k).options].some(o=>o.value===v)?v:k==="rate"?"0.85":"es-ES";$(k).addEventListener("change",e=>{pref(k,e.target.value);if(k==="rate")tts?.setRate?.(+e.target.value)})}
+
+function start(s){if(s?.ch){S={...S,...s};moved=true}else{const p=resume([local()],chapters().length,STEPS.map(x=>x[0]),()=>false);place(p)}if(!chapters()[S.ch-1])S.want=S.ch,S.ch=1;render()}
+const hot=self.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+const use=n=>self.claude?.use?self.claude.use(n).catch(()=>null):Promise.resolve(null);
+const typing=()=>onDone||/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"");
+use("tts").then(t=>{tts=t||null;const w=waiting;waiting=null;if(!t){if(w)say(w);return}self.speechSynthesis?.cancel();t.onState(({state,reason})=>{playing=state!=="idle";paused=state==="paused";if(!playing)mark(-1);sync()});t.onLine(({id})=>mark(id));sync();if(w)say(w)});
+use("dictation").then(d=>{dict=d;if(d){d.onFinal(({text})=>{heard+=text;const h=$("heard");if(h&&onDone)h.textContent=heard});d.onPartial(({text})=>{const h=$("heard");if(h&&onDone)h.textContent=heard+" "+text});d.onState(({state,reason})=>{if(state!=="idle")return;const f=onDone;onDone=null;micUi(false);if(f&&!["not_granted","dismissed","unavailable"].includes(reason))f(heard.trim(),reason)})}if(!typing())render()});
+use("sample").then(s=>{sample=s;if(!typing())render()});
+(async()=>{const[db,user]=await Promise.all([use("db"),use("user")]),id=await user?.id();
+ if(!db||!id){loadedOk();if(self.claude)tell("Progress is not saved in this view.");return}
+ col=db.collection("data/users/"+id);const slow=setTimeout(()=>tell("Your saved progress is taking a while to load."),1e4);let first=true;
+ col.onSnapshot(q=>{D=new Map(q.docs.map(d=>[d.id,d.data()]));if(!q.metadata.fromCache&&first){first=false;clearTimeout(slow);tell("");loadedOk();ready=true;
+  if(S.want&&chapters()[S.want-1])S.ch=S.want;delete S.want;
+  if(moved)keep();else if(!playing&&!typing())place(resume([D.get("pos"),local()],chapters().length,STEPS.map(x=>x[0]),(n,k)=>D.has(`s-${n}-${k}`)));
+  if(!typing()){render();$("d"+S.ch)?.scrollIntoView({block:"nearest",inline:"nearest"});return}}nav()},
+ ()=>{clearTimeout(slow);tell("Saved progress cannot be reached. Reload the page to try again.")})})();
+}</script>
+</body></html>
