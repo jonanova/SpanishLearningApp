@@ -2,6 +2,8 @@
 
 Private Spanish course for one learner (German, English, Russian; Spanish at A0). The learner writes German: answer in German. Page text is English.
 
+**Read `VERLAUF.md` first:** it holds the feedback, decisions and open points from all earlier chats. Add new feedback and decisions there and push, so no chat on any device starts from zero. This repo is public: write nothing personal into it.
+
 - `index.html` is the whole app: one page, no build, no dependencies. It runs as the claude.ai artifact https://claude.ai/artifact/PoWnhCX7xEhuuVtLonwo72 (slug `b8a79f0f-8bf4-4478-9065-eea410eaa315`).
 - `node test.mjs` checks the logic and all chapters. Run it after every change.
 
