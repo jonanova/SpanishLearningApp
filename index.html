@@ -27,7 +27,7 @@ header{background:linear-gradient(var(--wall) 0 calc(100% - 46px),var(--ledge) 0
 .dial b{display:block;font-size:27px}.dial [aria-current]::before{content:"";position:absolute;top:0;left:calc(50% - 2px);width:4px;height:100%;background:#d3200f;opacity:.28}.dial [aria-current]::after{content:"";position:absolute;top:0;left:calc(50% - 2px);width:4px;height:20px;background:#d3200f}
 .set{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 8px 4px;font-size:14px}.set label{display:flex;align-items:center;gap:8px}
 select{min-height:44px;border-radius:10px;border:1px solid #9b7440;background:#fffaf0;color:#2b110d;padding:0 8px;max-width:100%}
-.keys{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:18px}
+.keys{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:18px}
 .key{border:0;border-radius:6px 6px 12px 12px;min-height:56px;background:linear-gradient(#fffaf0,#f0d9ae);color:#2b110d;box-shadow:0 6px 0 #5a0e09;padding:6px 2px}
 .key[aria-current]{transform:translateY(5px);box-shadow:0 1px 0 #5a0e09;background:#ffc23d}.key i{display:block;width:9px;height:9px;border-radius:9px;margin:0 auto 3px;background:#c9ae86}.key i.on{background:#d3200f;box-shadow:0 0 0 3px #d3200f44}
 #status{min-height:28px;padding-top:14px;font-weight:600;color:var(--red)}
@@ -37,7 +37,7 @@ main{padding-block:0 60px}
 .b{min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid var(--sea);background:none;color:var(--sea);font-weight:800}.b.p{background:var(--sea);color:var(--onsea)}.b[disabled]{opacity:.5;cursor:default}.b.rec{background:#b3200f;border-color:#b3200f;color:#fff}
 .story{list-style:none;margin:0;padding:0}.story li>button{display:block;width:100%;text-align:start;border:0;background:none;padding:8px 10px;border-radius:10px;font-size:19px}.story li>button:hover{background:var(--tint)}.story .now>button{background:var(--wall)}
 .story small,.who{display:block;font-size:14px;font-weight:800;color:var(--red)}.more{padding:4px 10px 12px}
-.hide .es{filter:blur(7px)}
+.hide .es{filter:blur(7px)}.mixl{display:flex;gap:6px;align-items:start;padding:6px 8px;border-radius:10px}.mixl p{margin:0;flex:1;font-size:19px}.mixl .w{color:var(--sea);font-weight:800;padding:0 1px}.now>.mixl{background:var(--wall)}.from{border:0;background:none;color:var(--soft);min-width:40px;min-height:40px;padding:0}
 .words{list-style:none;margin:0;padding:0}.words li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}.words li[hidden]{display:none}.words span{text-align:end;color:var(--soft)}
 .side,.box{background:var(--tint);border-radius:18px;padding:20px}.side{align-self:start}.side h3{margin-top:0}
 fieldset{border:0;padding:0;margin:0 0 24px}legend{font-weight:800;font-size:19px;padding:0;margin-bottom:8px}
@@ -52,7 +52,7 @@ input,textarea{width:100%;min-height:46px;border:2px solid var(--line);border-ra
 .end{border-top:2px solid var(--line);margin-top:34px;padding-top:18px}.note{font-size:15px;color:var(--soft)}summary{cursor:pointer;min-height:32px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:24px}}
-@media(max-width:560px){.radio{padding:14px}.face{grid-template-columns:minmax(0,1fr)}.grille{min-height:44px}.keys{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 7px}}
+@media(max-width:560px){.radio{padding:14px}.face{grid-template-columns:minmax(0,1fr)}.grille{min-height:44px}.keys{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 7px}#k-mix{grid-column:1/-1}}
 </style></head><body>
 <header class="band"><div class="in">
 <div class="top"><h1>La radio de Carmen</h1><p id="today"></p></div>
@@ -354,6 +354,75 @@ kit2:[["Llevo una semana en Cádiz.","I've been in Cádiz for a week."],["Estudi
 {goal:"Plan a day in Cádiz with Julián",beats:["Say what you want to do","Say what you want to eat or drink","Say what you do not want to do","Invite Alba or Nico","Agree on a time and a place"],
 kit:[["Quiero ver el mar.","I want to see the sea."],["Quiero comer pescado.","I want to eat fish."],["No quiero caminar mucho.","I don't want to walk much."],["¿Quieres venir?","Do you want to come?"],["Por la mañana.","In the morning."],["A las diez en el faro.","At ten at the lighthouse."],["¡Perfecto!","Perfect!"]],
 kit2:[["Me gustaría que vinieras.","I would like you to come."],["Espero que haga buen tiempo.","I hope the weather is good."],["Es mejor que vayamos temprano.","It's better that we go early."],["¿Qué te apetece hacer?","What do you feel like doing?"],["Ojalá venga Alba también.","I hope Alba comes too."],["Quedamos a las diez.","Let's meet at ten."]]}];
+// Curious facts in mixed languages. s holds pieces [language, text]: a voice reads one language per piece, so every switch is its own piece.
+// A Spanish word is explained once, then used without translation. The end repeats the story in Spanish only. src is where the facts were checked.
+const MIXES=[
+{id:"pulpo",title:"El pulpo",about:"An animal with more hearts than you",level:"A0",src:["Natural History Museum, London","https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html"],
+lines:[{s:[["en","Tonight on the radio: an animal from the sea. In Spanish, the sea is"],["es","el mar."],["ru","Почти как «море»."]]},
+{s:[["en","And deep down in"],["es","el mar"],["en","lives a very strange animal: the octopus."],["es","El pulpo."]]},
+{s:[["es","El pulpo"],["en","is soft, shy and very clever. But the best part is on the inside."]]},
+{s:[["en","You have one heart."],["es","Un corazón."],["ru","Сердце."]]},
+{s:[["en","And the octopus? Not one, not two."],["es","El pulpo tiene tres corazones."]]},
+{s:[["en","Yes, really,"],["es","tres corazones."],["en","Two of them push the blood through the gills, where it picks up oxygen. The third one sends it around the body."]]},
+{s:[["en","Now the blood itself,"],["es","la sangre."],["ru","Кровь."],["en","Yours is red."],["es","La sangre es roja."]]},
+{s:[["en","But not in the octopus. There,"],["es","la sangre es azul."],["en","Blue!"]]},
+{s:[["ru","Почему? Из-за меди."],["en","Copper carries the oxygen there. In our blood, iron does it."]]},
+{s:[["en","So, what do we have so far?"],["es","Tres corazones y sangre azul."]]},
+{s:[["en","Next, the arms. One arm is"],["es","un brazo."],["en","And the octopus has eight."],["es","Ocho brazos."]]},
+{s:[["en","Each arm can taste what it touches. Imagine tasting your coffee with"],["es","el brazo."]]},
+{s:[["en","The common octopus has around five hundred million nerve cells, about as many as a dog."],["es","Un perro."]]},
+{s:[["en","But unlike in"],["es","un perro,"],["en","most of them are not in the head. About two thirds sit in"],["es","los ocho brazos."]]},
+{s:[["en","So, is it clever?"],["es","Sí. El pulpo es muy inteligente."]]},
+{s:[["en","Now the story once more, only in Spanish. You know almost every word."]]},
+{s:[["es","El pulpo vive en el mar."]],en:"The octopus lives in the sea."},
+{s:[["es","Tiene ocho brazos y tres corazones."]],en:"It has eight arms and three hearts."},
+{s:[["es","La sangre del pulpo es azul."]],en:"The blood of the octopus is blue."},
+{s:[["es","Y el pulpo es muy inteligente."]],en:"And the octopus is very clever."}],
+words:[["el mar","sea","море"],["el pulpo","octopus","осьминог"],["el corazón","heart","сердце"],["la sangre","blood","кровь"],["azul","blue","синий, голубой"],["el brazo","arm","рука"],["ocho","eight","восемь"],["el perro","dog","собака"]],
+quiz:[["¿Cuántos corazones tiene el pulpo?",["Uno","Dos","Tres"],2,"el corazón"],["¿De qué color es la sangre del pulpo?",["Roja","Azul","Blanca"],1,"azul"],["¿Dónde vive el pulpo?",["En el mar","En el piso","En la radio"],0,"el mar"]]},
+{id:"uvas",title:"Doce uvas",about:"Why Spain eats grapes at midnight",level:"A0",src:["Wikipedia, Twelve Grapes","https://en.wikipedia.org/wiki/Twelve_Grapes"],
+lines:[{s:[["en","It is the last night of the year, in Madrid. The night,"],["es","la noche."],["ru","Ночь."]]},
+{s:[["en","A big square is full of people, and everybody looks up at the clock."],["es","El reloj."]]},
+{s:[["en","Nobody opens the champagne yet. First comes the fruit: a grape."],["es","Una uva."],["ru","Виноградина."]]},
+{s:[["en","Only one? No, twelve."],["es","Doce uvas."]]},
+{s:[["en","Then comes the middle of"],["es","la noche:"],["es","la medianoche."]]},
+{s:[["es","El reloj"],["en","strikes twelve times. And with every strike you eat"],["es","una uva."]]},
+{s:[["es","Una, dos, tres."],["en","It sounds easy. Try it with your mouth full."]]},
+{s:[["es","¿Doce uvas?"],["en","Why twelve? One for every month."],["es","Un mes."],["ru","Месяц."]]},
+{s:[["en","Twelve months make a year,"],["es","un año."],["es","Doce uvas, doce meses, un año."]]},
+{s:[["en","And if you eat them all, the new year brings you luck."],["es","Suerte."],["ru","Удача."]]},
+{s:[["en","So everybody wants"],["es","suerte."],["en","But the story also has a business side."]]},
+{s:[["en","The custom is known since at least eighteen ninety-five. Then, in nineteen oh nine, the harvest near Alicante was huge. The farmers had far too many"],["es","uvas."]]},
+{s:[["en","So they spread the word: eat them at midnight,"],["es","a medianoche,"],["en","for luck,"],["es","para tener suerte."]]},
+{s:[["en","Today"],["es","el reloj"],["en","in Madrid is on television, and people at home eat along."]]},
+{s:[["en","Now the story once more, only in Spanish."]]},
+{s:[["es","Es medianoche en Madrid."]],en:"It is midnight in Madrid."},
+{s:[["es","Nico y Alba miran el reloj."]],en:"Nico and Alba look at the clock."},
+{s:[["es","Comen doce uvas, una uva por cada mes."]],en:"They eat twelve grapes, one grape for each month."},
+{s:[["es","Quieren un año con mucha suerte."]],en:"They want a year with a lot of luck."}],
+words:[["la noche","night","ночь"],["el reloj","clock, watch","часы"],["la uva","grape","виноградина"],["doce","twelve","двенадцать"],["la medianoche","midnight","полночь"],["el mes","month","месяц"],["el año","year","год"],["la suerte","luck","удача"]],
+quiz:[["¿Cuántas uvas comen?",["Tres","Doce","Veinte"],1,"doce"],["¿Cuándo comen las uvas?",["A medianoche","Por la mañana","Por la tarde"],0,"la medianoche"],["¿Para qué comen las uvas?",["Para dormir","Para trabajar","Para tener suerte"],2,"la suerte"]]},
+{id:"silbo",title:"El silbo",about:"The island where people whistle in Spanish",level:"A0",src:["Wikipedia, Silbo Gomero","https://en.wikipedia.org/wiki/Silbo_Gomero"],
+lines:[{s:[["en","Imagine you live on a small island."],["es","Una isla."],["en","It is called La Gomera, and it belongs to Spain."]]},
+{s:[["en","The island is full of mountains."],["es","Montañas."],["en","And between them are deep valleys."]]},
+{s:[["en","Over there, on the other side, stands your friend."],["es","Tu amigo."]]},
+{s:[["en","But"],["es","tu amigo"],["en","is very far away."],["es","Muy lejos."],["ru","Очень далеко."]]},
+{s:[["en","You want to tell him something. Walking takes too long, and nobody hears you shout. So you whistle."]]},
+{s:[["en","To whistle is"],["es","silbar."],["en","And the whistled language is called"],["es","el silbo."]]},
+{s:[["en","It is not a secret code. It is Spanish! The whistle replaces the sounds of the words."]]},
+{s:[["en","So you can whistle: how are you?"],["es","¿Cómo estás?"],["en","And your friend listens."],["es","Tu amigo escucha."],["ru","Слушает."]]},
+{s:[["en","How far does it carry?"],["es","Cinco kilómetros."],["ru","До пяти километров!"]]},
+{s:[["en","And yet it almost got lost. For about thirty years, children still understood"],["es","el silbo,"],["en","but they no longer learned it."]]},
+{s:[["en","So the island had an idea: the school."],["es","La escuela."],["ru","Почти как «школа»."]]},
+{s:[["en","Since nineteen ninety-nine, every child,"],["es","cada niño,"],["en","learns to whistle in"],["es","la escuela."]]},
+{s:[["en","Maths, sports, and"],["es","el silbo."],["en","Not a bad school day."]]},
+{s:[["en","Now the story once more, only in Spanish."]]},
+{s:[["es","En la isla hay montañas."]],en:"On the island there are mountains."},
+{s:[["es","Mi amigo está muy lejos."]],en:"My friend is very far away."},
+{s:[["es","Yo silbo, y mi amigo escucha."]],en:"I whistle, and my friend listens."},
+{s:[["es","Cada niño aprende el silbo en la escuela."]],en:"Every child learns the whistled language at school."}],
+words:[["la isla","island","остров"],["la montaña","mountain","гора"],["el amigo","friend","друг"],["lejos","far away","далеко"],["silbar","to whistle","свистеть"],["escuchar","to listen","слушать"],["la escuela","school","школа"],["el niño","child, boy","ребёнок, мальчик"]],
+quiz:[["¿Qué hay en la isla?",["Montañas","Un faro rojo","Doce uvas"],0,"la montaña"],["¿Dónde está el amigo?",["Muy cerca","En el piso","Muy lejos"],2,"lejos"],["¿Dónde aprenden los niños el silbo?",["En la radio","En la escuela","En la playa"],1,"la escuela"]]}];
 </script>
 <script>{
 /*pure*/
@@ -387,6 +456,11 @@ const compare=(target,said)=>{const words=target.split(/\s+/).filter(norm),a=wor
  const out=[];for(let i=0,j=0;i<n;i++){while(j<m&&a[i]!==b[j]&&t[i][j+1]===t[i][j])j++;const hit=j<m&&a[i]===b[j];out.push([words[i],hit]);if(hit)j++}return out};
 const valid=c=>{const s=x=>typeof x==="string"&&x.trim(),all=(a,n,f)=>Array.isArray(a)&&a.length>=n&&a.every(f),strs=n=>r=>Array.isArray(r)&&r.length===n&&r.every(s);
  return!!(c&&[c.title,c.level,c.sum,c.find?.title,c.find?.text,c.find?.warn,c.talk?.who,c.talk?.scene,c.talk?.open,c.talk?.en].every(s)&&all(c.lines,8,r=>Array.isArray(r)&&r.length===3&&typeof r[0]==="string"&&s(r[1])&&s(r[2])&&r[1].length<1000)&&all(c.words,4,strs(2))&&all(c.quiz,3,q=>Array.isArray(q)&&s(q[0])&&all(q[1],2,s)&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length&&s(q[3]))&&all(c.find.rows,2,strs(4))&&all(c.find.cloze,3,r=>strs(3)(r)&&r[0].includes("___")))};
+// The spoken pieces of a mixed story as lines for say(): [speaker, text, "", line number, language]. Pieces without a letter or number are not spoken.
+const pieces=m=>m.lines.flatMap((l,i)=>l.s.filter(p=>/[\p{L}\p{N}]/u.test(p[1])).map(p=>["",p[1],"",i,p[0]]));
+const validMix=m=>{const s=x=>typeof x==="string"&&x.trim();
+ return!!(m&&[m.title,m.about,m.level].every(s)&&Array.isArray(m.lines)&&m.lines.length>=8&&m.lines.every(l=>Array.isArray(l?.s)&&l.s.length&&(l.en===undefined||typeof l.en==="string")&&l.s.every(p=>Array.isArray(p)&&["es","en","ru"].includes(p[0])&&s(p[1])&&p[1].length<1000))&&pieces(m).length<=100&&pieces(m).some(p=>p[4]==="es")
+ &&Array.isArray(m.words)&&m.words.length>=4&&m.words.every(w=>Array.isArray(w)&&w.length===3&&w.every(s))&&Array.isArray(m.quiz)&&m.quiz.length>=2&&m.quiz.every(q=>Array.isArray(q)&&s(q[0])&&Array.isArray(q[1])&&q[1].length>1&&q[1].every(s)&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length&&m.words.some(w=>w[0]===q[3])))};
 // Speech recognition may write numbers as digits, so lines with them would be marked wrong.
 const NUM=/\b(diez|once|doce|veinte|treinta|cincuenta)\b/i;
 const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]};
@@ -418,14 +492,14 @@ const tips=(line,missed,turn,spain)=>{const w=line.split(/\s+/).map(x=>x.replace
 // The version of a chapter closest to the wanted level; the first one wins a tie.
 const closest=(want,list)=>{const d=c=>Math.abs(LV.indexOf(c.level)-LV.indexOf(want));return list.reduce((a,b)=>d(b)<d(a)?b:a)};
 // Where to continue: the newer saved place, else the first step not done yet.
-const resume=(places,total,steps,done)=>{const p=places.filter(p=>p&&Number.isInteger(p.ch)&&p.ch>0&&p.ch<=total&&[...steps,"review","new"].includes(p.step)).sort((a,b)=>b.at-a.at)[0];if(p)return p;
+const resume=(places,total,steps,done)=>{const p=places.filter(p=>p&&Number.isInteger(p.ch)&&p.ch>0&&p.ch<=total&&[...steps,"review","new","mix"].includes(p.step)).sort((a,b)=>b.at-a.at)[0];if(p)return p;
  for(let ch=1;ch<=total;ch++)for(const step of steps)if(!done(ch,step))return{ch,step};return{ch:total,step:"new"}};
 /*end*/
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const today=()=>{const d=new Date;return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const STEPS=[["listen","Listen"],["understand","Understand"],["discover","Discover"],["repeat","Repeat"],["talk","Talk"]];
 const VOICE={"":"buttery",Nico:"rounded",Alba:"airy",Carmen:"glassy",Julián:"buttery"};
-let S={ch:1,step:"listen",open:-1,hide:false,quiz:{},ex:null,card:null,ans:"",mem:false,rep:0,heard:"",chats:{},draft:"",said:"",aloud:true,wish:"",lvl:""};
+let S={ch:1,step:"listen",open:-1,hide:false,quiz:{},ex:null,card:null,ans:"",mem:false,rep:0,heard:"",chats:{},draft:"",said:"",aloud:true,wish:"",lvl:"",mix:"",topic:""};
 let moved=false,ready=false,pauseT,waiting=null,D=new Map,col,tts,dict,sample,audioOff=false,playing=false,paused=false,onDone=null,heard="",busy=false,sure=false;
 let loadedOk;const loaded=new Promise(r=>loadedOk=r);
 const pref=(k,v)=>{try{return v===undefined?localStorage.getItem("radio-"+k):localStorage.setItem("radio-"+k,v)}catch{return null}};
@@ -452,12 +526,14 @@ async function record(ch,k,v){await loaded;const c=chapters()[ch-1],old=D.get("r
  if(k!=="feel"&&res[k]!==undefined)return;const now={...res,[k]:v};await put("r-"+ch,now);const n=nextLevel(est(),c.level,now);if(n!==est())await put("level",{v:level(),est:n});if(S.ch===ch)render()}
 
 /* audio */
-function sync(){const p=$("play"),q=$("pause");if(p)p.textContent=playing?"Stop":"Play the chapter";if(q){q.hidden=!playing||!tts;q.textContent=paused?"Continue":"Pause"}
+function sync(){const p=$("play"),q=$("pause");if(p)p.textContent=playing?"Stop":S.step==="mix"?"Play the story":"Play the chapter";if(q){q.hidden=!playing||!tts;q.textContent=paused?"Continue":"Pause"}
  for(const b of document.querySelectorAll("[data-say]"))b.disabled=audioOff;if(p)p.disabled=audioOff}
 const mark=i=>{for(const li of document.querySelectorAll(".story li"))li.classList.toggle("now",li.id==="l"+i)};
 function stop(){tts?tts.stop().catch(()=>{}):self.speechSynthesis?.cancel();if(waiting)tell("");waiting=null;playing=paused=false;mark(-1);sync()}
+// English and Russian pieces are read at normal speed, only the Spanish follows the speed setting.
+const helper=l=>l[4]&&l[4]!=="es";
 function say(lines,pace){if(audioOff)return;tell("");const rate=pace||+$("rate").value,language=$("variant").value;
- if(tts)return tts.speak(lines.map(l=>({text:l[1],voice:VOICE[l[0]]||"rounded",id:String(l[3]??"x")})),{language,rate}).catch(e=>{
+ if(tts)return tts.speak(lines.map(l=>({text:l[1],voice:VOICE[l[0]]||"rounded",id:String(l[3]??"x"),...(helper(l)?{language:l[4],rate:1}:{})})),{language,rate}).catch(e=>{
   if(e.code==="stopped")return;if(["not_granted","unavailable"].includes(e.code))audioOff=true;
   tell({rate_limited:"The listening limit is reached for now. Try again later.",busy:"Stop the microphone first.",no_gesture:"Press Play again.",not_granted:"Reading aloud is switched off for this page."}[e.code]||"The audio failed. Try again.");sync()});
  const sp=self.speechSynthesis;
@@ -465,7 +541,7 @@ function say(lines,pace){if(audioOff)return;tell("");const rate=pace||+$("rate")
  if(!sp&&tts===undefined){waiting=lines;playing=true;sync();tell("The voice is still loading. It starts by itself.");return}
  if(!sp){playing=false;sync();tell("The voice did not load here. Reload the page. If that does not help, open the link in Chrome instead of the Claude app.");return}
  sp.cancel();playing=true;sync();
- lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang=language;u.rate=rate;u.onstart=()=>mark(l[3]??-1);u.onend=()=>{if(i===lines.length-1){playing=false;mark(-1);sync()}};sp.speak(u)})}
+ lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang=helper(l)?l[4]:language;u.rate=helper(l)?1:rate;u.onstart=()=>mark(l[3]??-1);u.onend=()=>{if(i===lines.length-1){playing=false;mark(-1);sync()}};sp.speak(u)})}
 
 /* microphone */
 function micUi(on){const b=$("mic");if(b){b.classList.toggle("rec",on);b.textContent=on?"Stop and check":S.step==="talk"?"Speak":"Say it";if(on&&S.step==="talk")b.textContent="Stop and send"}}
@@ -593,11 +669,34 @@ Short natural dialogue, end on a question or a cliffhanger. Build the chapter ar
 const adapt=()=>{const c=cur();return make("e-"+S.ch,level(),"Retelling this chapter for your level. This can take a minute or two.",`Retell this chapter of a Spanish story at another level. Keep the same events, speakers, title and sum. Keep its grammar pattern if it suits the level, otherwise choose one that does. The chapter:
 ${JSON.stringify(c)}`)};
 
+/* curious facts */
+// m-<time> is a mixed story Claude wrote, h-<id> marks one as done.
+const mixes=()=>[...MIXES,...[...D].filter(([k])=>k.startsWith("m-")).map(([id,d])=>{try{return{...JSON.parse(d.json),id}}catch{}}).filter(validMix).sort((a,b)=>b.id<a.id?-1:1)],mixNow=()=>mixes().find(m=>m.id===S.mix);
+const MIXHOW={A0:"English tells the story. Spanish comes in as single words and very short present tense sentences, more and more of them towards the end. About every third line has one short Russian piece.",
+A1:"About half is Spanish: short present tense sentences with everyday words. English carries what would be too hard. A short Russian piece now and then.",
+A2:"Mostly Spanish, simple past allowed. English or Russian only explains a new word or a difficult turn, in a few words.",
+B1:"Only Spanish. New words are explained right away in simpler Spanish.",B2:"Only Spanish, rich and natural. Rare words are explained in simpler Spanish."};
+async function writeMix(){if(busy||!sample)return;const lv=level(),topic=S.topic.trim(),w=weak(),about=str(D.get("me")?.about);busy=true;render();tell("Writing a story for you. This can take a minute or two.");
+ try{const m=await sample.json(`Write a short radio piece for a learner of Spanish who speaks German, English and Russian. It must be worth hearing for its own sake: surprising true facts, told like a good story with a hook, a turn and a nice ending. Two to three minutes when read aloud.
+Topic: ${topic||`your choice, something most people do not know${about?`, close to what this learner told about themselves: ${about}`:""}`}.
+Not again: ${mixes().map(m=>m.title+" ("+m.about+")").join("; ")}.
+Facts: use only well established ones you are sure of. Leave out anything doubtful, and any exact number or year you are not sure of.
+Level: ${lv==="A0"?"below A1":"CEFR "+lv}. ${MIXHOW[lv]} Spanish from ${region()}.
+How to mix: teach 8 new Spanish words. Make each one clear once, from the story, with a few English words${["B1","B2"].includes(lv)?" only if simple Spanish cannot do it":" or with the Russian word when it sounds alike"}. After that use it again at least twice without any translation. Never translate whole sentences one after the other. Switch language only where a speaker would pause, never inside a word group. Spanish pieces are always correct with their article.${["A0","A1","A2"].includes(lv)?' End with 4 short lines that tell the story again only in Spanish, with the meaning in "en".':' Give the meaning of the hardest lines in "en".'}
+${w.length?`Reuse these words the learner keeps forgetting, where they fit: ${w.join("; ")}.`:""}
+16 to 22 lines, at most 70 pieces in all. A piece is [language, text] with language es, en or ru and holds one language only, because a different voice reads each one. Write numbers in pieces as words.
+Three questions in simple Spanish about the facts, each [question, 3 options, index of the right option, the word from "words" it tests, spelled the same].
+Reply with only JSON in exactly the shape of this example, which is for level A0 (words are [Spanish, English, Russian]):
+${JSON.stringify({...MIXES[0],id:undefined,src:undefined})}`,{cache:false});
+  if(!validMix(m))throw{code:"invalid_json"};const id="m-"+Date.now();await put(id,{json:JSON.stringify({title:m.title,about:m.about,level:lv,lines:m.lines,words:m.words,quiz:m.quiz})});
+  busy=false;tell("");S.topic="";if(S.step==="mix"){S.mix=id;S.hide=false;render();keep();scrollTo({top:0})}}
+ catch(e){busy=false;if(e.code)askErr(e);if(S.step==="mix")render()}}
+
 /* views */
 function nav(){const l=chapters(),n=due().length,done=S.ch?STEPS.filter(([k])=>D.has(`s-${S.ch}-${k}`)).length:0;
  const dial=$("dial"),x=dial.scrollLeft,f=document.activeElement?.id;
  dial.innerHTML=l.map((c,i)=>`<button id="d${i+1}" data-a="ch" data-v="${i+1}" ${S.ch===i+1?'aria-current="true"':""}><b>${i+1}</b>${esc(c.title)}</button>`).join("")+`<button id="dnew" data-a="new" ${S.step==="new"?'aria-current="true"':""}><b>+</b>New chapter</button>`;dial.scrollLeft=x;
- $("keys").innerHTML=STEPS.map(([k,t])=>{const on=D.has(`s-${S.ch}-${k}`);return`<button class="key" id="k-${k}" data-a="step" data-v="${k}" ${S.step===k?'aria-current="step"':""}><i class="${on?"on":""}"></i>${t}${on?'<span class="sr"> done</span>':""}</button>`}).join("")+`<button class="key" id="k-review" data-a="step" data-v="review" ${S.step==="review"?'aria-current="step"':""}><i class="${n?"on":""}"></i>Cards ${n||""}</button>`;
+ $("keys").innerHTML=STEPS.map(([k,t])=>{const on=D.has(`s-${S.ch}-${k}`);return`<button class="key" id="k-${k}" data-a="step" data-v="${k}" ${S.step===k?'aria-current="step"':""}><i class="${on?"on":""}"></i>${t}${on?'<span class="sr"> done</span>':""}</button>`}).join("")+`<button class="key" id="k-review" data-a="step" data-v="review" ${S.step==="review"?'aria-current="step"':""}><i class="${n?"on":""}"></i>Cards ${n||""}</button><button class="key" id="k-mix" data-a="step" data-v="mix" ${S.step==="mix"?'aria-current="step"':""}><i></i>Curious facts</button>`;
  $("today").textContent=S.ch?`Episode ${S.ch} of ${l.length}.${n?` ${n} ${n===1?"card":"cards"} waiting.`:""}`:"";$("mylvl").value=level();if(/^[dk]/.test(f||""))$(f)?.focus({preventScroll:true})}
 const advice=()=>{const c=cur(),v=level(),e=est(),up=LV.indexOf(e)>LV.indexOf(v),off=busy?"disabled":"";let t="",b="";
  if(e!==v){t=`<b>${up?"You are ready for more.":"This level is hard for you right now."}</b> Your results point to ${e}.`;b=`<button class="b p" id="setlv" data-a="setlv" data-v="${e}" ${off}>Switch to ${e}</button>`}
@@ -610,6 +709,16 @@ const END=()=>{const l=chapters(),last=S.ch>=l.length,main=last?"Write the next 
  return`${advice()}<div class="row end"><button class="b p" id="nextep" data-a="nextep">${esc(main)}</button>${S.step==="talk"?"":`<button class="b" id="done" data-a="done">${more}</button>`}</div>`};
 const shadow=()=>cur().lines.filter(l=>l[1].length>11&&l[1].length<75&&!NUM.test(l[1]));
 const V={
+mix(){const m=mixNow();if(!m)return`<h2>Curious facts</h2><p>Short true stories told in a mix of English, Russian and Spanish. A Spanish word is explained once, then you follow it by ear. The higher your level, the more Spanish.</p>
+${mixes().map((x,i)=>`<button class="opt" id="x${i}" data-a="mixopen" data-v="${esc(x.id)}"><b lang="es">${esc(x.title)}</b><br>${esc(x.about)}<br><span class="note">Level ${esc(x.level)}${D.has("h-"+x.id)?", done":""}</span></button>`).join("")}
+<h3>Hear about something else</h3>${sample?`<form id="mixf" class="box" style="max-width:640px"><label for="topic">What interests you? Leave it empty for a surprise.</label><input id="topic" data-d="topic" autocomplete="off" placeholder="How cats see the world" value="${esc(S.topic)}"><div class="row"><button class="b p" id="mixgo" ${busy?"disabled":""}>${busy?"Writing…":"Tell me a story"}</button></div><p class="note">Claude writes it for your level, ${level()}. The facts in these stories are not checked, unlike the three that come with the app.</p></form>`:`<p class="box">${sample===null?"This needs Claude. Open the page signed in on claude.ai.":"Connecting to Claude…"}</p>`}`;
+ const has=m.words.every(w=>D.has(cardId(w[0])));
+ return`<div class="row" style="margin-top:0"><button class="b" id="mixback" data-a="mixopen" data-v="">All stories</button></div><h2 lang="es">${esc(m.title)}</h2><p>${esc(m.about)}. Listen first with the text hidden. The Spanish words come back, so you do not need to catch everything at once.</p>
+<div class="row"><button class="b p" id="play" data-a="play">Play the story</button><button class="b" id="pause" data-a="pause" hidden>Pause</button><button class="b" id="hide" data-a="hide" aria-pressed="${S.hide}">${S.hide?"Show the text":"Hide the text"}</button></div>
+<div class="two"><ol class="story ${S.hide?"hide":""}">${m.lines.map((l,i)=>`<li id="l${i}"><div class="mixl"><button class="from" id="g${i}" data-say data-a="mixfrom" data-v="${i}" aria-label="Play from line ${i+1}">▶</button><p class="es">${l.s.map(([g,t],j)=>g==="es"?`<button class="w" id="z${i}-${j}" lang="es" data-say data-a="word" data-v="${esc(t)}">${esc(t)}</button>`:`<span lang="${g}">${esc(t)}</span>`).join(" ")}</p></div>${l.en?`<details class="more" style="padding-left:54px"><summary class="note">Meaning</summary>${esc(l.en)}</details>`:""}</li>`).join("")}</ol>
+<aside class="side"><h3>Words in this story</h3><ul class="words">${m.words.map(w=>`<li><b lang="es">${esc(w[0])}</b><span>${esc(w[1])}<br><small lang="ru">${esc(w[2])}</small></span></li>`).join("")}</ul><div class="row"><button class="b" id="addmix" data-a="addmix" ${has?"disabled":""}>${has?"In your cards":"Add to my cards"}</button></div></aside></div>
+<h3>What did you catch?</h3>${m.quiz.map((q,i)=>{const a=S.quiz[m.id+"-"+i],w=m.words.find(w=>w[0]===q[3]);return`<fieldset><legend lang="es">${esc(q[0])}</legend>${q[1].map((o,j)=>`<button class="opt ${a!==undefined?j===q[2]?"ok":j===a?"no":"":""}" id="q${i}-${j}" lang="es" data-a="mixquiz" data-v="${i}-${j}" ${a!==undefined?"disabled":""}>${esc(o)}${a===undefined?"":j===q[2]?'<span class="sr"> (right answer)</span>':j===a?'<span class="sr"> (your answer, wrong)</span>':""}</button>`).join("")}${a!==undefined&&a!==q[2]?`<p><b lang="es">${esc(w[0])}</b>: ${esc(w[1])}. It is in your cards now.</p>`:""}</fieldset>`}).join("")}
+<p class="note">${m.src?`Facts checked with: <a href="${esc(m.src[1])}" target="_blank" rel="noopener" style="color:inherit">${esc(m.src[0])}</a>`:"Written by Claude. The facts are not checked, so look up what matters to you."}</p><div class="row end"><button class="b p" id="mixend" data-a="mixopen" data-v="">Choose another story</button></div>`},
 listen(){const c=cur();return`<h2>${esc(c.title)}</h2><p>Level ${esc(c.level)}. Listen once with the text hidden, then again while reading. Choose a sentence for its meaning.</p>
 <div class="row"><button class="b p" id="play" data-a="play">Play the chapter</button><button class="b" id="pause" data-a="pause" hidden>Pause</button><button class="b" id="hide" data-a="hide" aria-pressed="${S.hide}">${S.hide?"Show the text":"Hide the text"}</button></div>
 <div class="two"><ol class="story ${S.hide?"hide":""}">${c.lines.map((l,i)=>`<li id="l${i}"><button id="o${i}" data-a="open" data-v="${i}" aria-expanded="${S.open===i}" ${S.hide?'aria-label="Hidden sentence"':""}>${l[0]?`<small>${esc(l[0])}</small>`:""}<span class="es" lang="es">${esc(l[1])}</span></button>${S.open===i?`<div class="more"><p>${esc(l[2])}</p><div class="row"><button class="b" id="say1" data-say data-a="say1" data-v="${i}">Hear it</button><button class="b" id="from" data-say data-a="from" data-v="${i}">Play from here</button><button class="b" id="lost" data-a="lost" data-v="${i}" ${D.has(cardId(l[1]))?"disabled":""}>${D.has(cardId(l[1]))?"In your cards":"Practise this sentence"}</button>${sample?`<button class="b" id="exp" data-a="explain" data-v="${i}">Explain the grammar</button>`:""}</div><p id="why" aria-live="polite"></p></div>`:""}</li>`).join("")}</ol>
@@ -650,13 +759,18 @@ new(){const l=chapters(),g=l.length>CHAPTERS.length;return`<h2>Write the next ch
 function render(){const f=document.activeElement?.id;$("panel").innerHTML=V[S.step]();nav();sync();if(f&&document.activeElement===document.body)$(f)?.focus({preventScroll:true})}
 // The place is kept in this browser for a quick start and with the progress for other devices.
 const local=()=>{try{return JSON.parse(pref("pos"))}catch{return null}};
-function keep(){moved=true;const p={ch:S.ch,step:S.step,rep:S.rep,at:Date.now()};pref("pos",JSON.stringify(p));if(ready&&col)D.set("pos",p),col.doc("pos").set(p).catch(()=>{})}
-const place=p=>{S={...S,ch:p.ch,step:p.step,rep:p.rep||0}};
+function keep(){moved=true;const p={ch:S.ch,step:S.step,rep:S.rep,mix:S.mix,at:Date.now()};pref("pos",JSON.stringify(p));if(ready&&col)D.set("pos",p),col.doc("pos").set(p).catch(()=>{})}
+const place=p=>{S={...S,ch:p.ch,step:p.step,rep:p.rep||0,mix:p.mix||""}};
 function go(ch,step){stop();if(onDone){onDone=null;dict?.stop().catch(()=>{})}S={...S,want:0,ch,step,open:-1,heard:"",said:"",ans:"",card:null,mem:false,rep:step==="repeat"&&S.step!=="repeat"?0:S.rep,draft:ch===S.ch?S.draft:""};sure=false;tell("");render();keep();$("d"+ch)?.scrollIntoView({block:"nearest",inline:"nearest"})}
 
 const A={
-ch:v=>go(+v,["new","review"].includes(S.step)?"listen":S.step),step:v=>go(S.ch,v),new:()=>go(S.ch,"new"),
-play(){playing?stop():say(cur().lines.map((l,i)=>[...l,i]))},pause(){(paused?tts.resume():tts.pause()).catch(()=>{})},
+ch:v=>go(+v,["new","review","mix"].includes(S.step)?"listen":S.step),step(v){if(v==="mix"&&S.step==="mix")S.mix="";go(S.ch,v)},
+mixopen(v){S.mix=v;go(S.ch,"mix");scrollTo({top:0})},mixfrom:v=>say(pieces(mixNow()).filter(p=>p[3]>=+v)),
+async addmix(){for(const[es,en]of mixNow().words)await addCard(es,en);render()},
+async mixquiz(v){const[i,j]=v.split("-").map(Number),m=mixNow(),q=m.quiz[i];S.quiz[m.id+"-"+i]=j;render();
+ if(m.quiz.every((_,k)=>S.quiz[m.id+"-"+k]!==undefined))put("h-"+m.id,{day:today()}).catch(()=>{});
+ if(j!==q[2]){const w=m.words.find(w=>w[0]===q[3]);await missed(w[0],w[1])}},new:()=>go(S.ch,"new"),
+play(){playing?stop():say(S.step==="mix"?pieces(mixNow()):cur().lines.map((l,i)=>[...l,i]))},pause(){(paused?tts.resume():tts.pause()).catch(()=>{})},
 hide(){S.hide=!S.hide;render()},open(v){S.open=S.open===+v?-1:+v;render()},
 say1:v=>say([[...cur().lines[v],+v]]),from:v=>say(cur().lines.map((l,i)=>[...l,i]).slice(+v)),explain:v=>explain(+v),
 async addw(){for(const[es,en]of cur().words)await addCard(es,en);render()},
@@ -667,7 +781,7 @@ answer:()=>S.step==="review"?cardAnswer():exAnswer(),skip:()=>S.step==="review"?
 pick(v){const x=S.ex;x.pick.push(+v);x.fb=null;render()},unpick(v){S.ex.pick.splice(+v,1);S.ex.fb=null;render()},
 exhear(v){const t=S.ex.list[S.ex.i].es;if(!v)return say([["",t]]);const w=t.replace(/[¿¡]/g,"").split(/\s+/).filter(Boolean),g=[];for(let i=0;i<w.length;i+=2)g.push(w.slice(i,i+2).join(" ").replace(i+2<w.length?/[,.;:!?]+$/:/$^/,""));say([["",g.join(", ")]],.7)},exagain(){S.ex=null;S.ans="";render()},
 feel:v=>record(S.ch,"feel",+v),async lost(v){const l=cur().lines[v];await missed(l[1],l[2]);render()},
-async setlv(v){await put("level",{v});S={...S,quiz:{},ex:null,lvl:""};go(S.ch,["new","review"].includes(S.step)?S.step:"listen")},
+async setlv(v){await put("level",{v});S={...S,quiz:{},ex:null,lvl:""};go(S.ch,["new","review","mix"].includes(S.step)?S.step:"listen")},
 adapt,async orig(){const n=S.ch;await put("e-"+n,null);fresh(n);go(n,"listen")},
 hear(){const l=shadow();say([l[S.rep%l.length]])},next(){stop();S.rep++;S.heard=S.said="";S.mem=false;render();keep()},mem(){stop();S.mem=true;S.heard=S.said="";render()},word:v=>say([["",v]],.7),
 said(){const t=S.said.trim();if(!t)return;S.heard=t;S.said="";document.activeElement?.blur();render()},
@@ -686,7 +800,7 @@ async nextep(){const{ch,step}=S,l=chapters();put(`s-${ch}-${step}`,{day:today()}
 async done(){const{ch,step}=S,i=STEPS.findIndex(s=>s[0]===step),last=i===STEPS.length-1;put(`s-${ch}-${step}`,{day:today()}).catch(()=>{});
  last?ch<chapters().length?go(ch+1,"listen"):go(ch,"new"):go(ch,STEPS[i+1][0]);scrollTo({top:0})}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)Promise.resolve(A[b.dataset.a](b.dataset.v)).catch(()=>{})});
-document.addEventListener("submit",e=>{e.preventDefault();Promise.resolve({say:send,saidf:A.said,ansf:A.answer}[e.target.id]?.()).catch(()=>{})});
+document.addEventListener("submit",e=>{e.preventDefault();Promise.resolve({say:send,saidf:A.said,ansf:A.answer,mixf:writeMix}[e.target.id]?.()).catch(()=>{})});
 document.addEventListener("input",e=>{const t=e.target,k=t.dataset.d;if(t.id==="find")for(const l of document.querySelectorAll("#allcards li"))l.hidden=!l.dataset.find.includes(norm(t.value));if(k)S[k]=t.type==="checkbox"?t.checked:t.value;
  // A spoken line needs no Check button: it is checked after a short pause once it is as long as the target.
  if(k==="said"){clearTimeout(pauseT);const l=shadow(),n=s=>norm(s).split(" ").length;if(n(t.value)>=n(l[S.rep%l.length][1]))pauseT=setTimeout(()=>{if(S.step==="repeat")A.said()},1500)}});

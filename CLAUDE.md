@@ -1,6 +1,6 @@
 # La radio de Carmen
 
-Private Spanish course for one learner (German, English, Russian; Spanish at A0). The learner writes German: answer in German. Page text is English.
+Private Spanish course for one learner (German, English, Russian; Spanish at A0). The learner mostly writes German: answer in the language of the last message. Page text is English.
 
 **Read `VERLAUF.md` first:** it holds the feedback, decisions and open points from all earlier chats. Add new feedback and decisions there and push, so no chat on any device starts from zero. This repo is public: write nothing personal into it.
 
@@ -13,7 +13,7 @@ Pushing to GitHub does not update the app. Republish `index.html` to the same ar
 
 ## Good to know
 
-- Progress documents: `c-<word>` cards, `s-`/`r-` steps and results, `t-` conversations, `me` facts about the learner, `level`, `pos`. Changes must still read old documents.
+- Progress documents: `c-<word>` cards, `s-`/`r-` steps and results, `t-` conversations, `m-` mixed stories written by Claude, `h-` mixed stories done, `me` facts about the learner, `level`, `pos`. Changes must still read old documents.
 - The page never gets the microphone's audio. In Safari, Firefox and the Claude mobile apps `dictation` and `tts` are missing; there the learner speaks through the keyboard's microphone.
 - Card timing is FSRS-6 with its default values, at most one year. `test.mjs` holds the expected values of the original, py-fsrs. Cards cannot be deleted by the learner, on purpose.
 - To test without claude.ai, copy `index.html` and set `window.claude = { use: async (name) => ... }` at the start of `<head>`, with simple stand-ins for the capabilities. Check at 375 px width.

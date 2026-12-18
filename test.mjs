@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 const html = readFileSync(new URL("index.html", import.meta.url), "utf8");
 const data = html.match(/<script id="data">([\s\S]*?)<\/script>/)[1];
 const pure = html.match(/\/\*pure\*\/([\s\S]*?)\/\*end\*\//)[1];
-const { CHAPTERS, EASY, PLAN, judge, gapOf, exercises, tips, closest, resume, norm, grade, compare, valid, nextLevel } = new Function(`${data}${pure};return{CHAPTERS,EASY,PLAN,judge,gapOf,exercises,tips,closest,resume,norm,grade,compare,valid,nextLevel}`)();
+const { MIXES, pieces, validMix, CHAPTERS, EASY, PLAN, judge, gapOf, exercises, tips, closest, resume, norm, grade, compare, valid, nextLevel } = new Function(`${data}${pure};return{MIXES,pieces,validMix,CHAPTERS,EASY,PLAN,judge,gapOf,exercises,tips,closest,resume,norm,grade,compare,valid,nextLevel}`)();
 
 [...CHAPTERS, ...EASY].forEach((c, i) => {
   assert(valid(c), `chapter ${i + 1} is malformed`);
@@ -90,4 +90,17 @@ for (const c of [...CHAPTERS, ...EASY]) for (let run = 0; run < 20; run++) {
 }
 assert.equal(tips("La radio roja", ["roja"], 0, true)[0][0], "roja"); // missed words first
 for (const c of EASY) for (const l of c.lines) tips(l[1], [], 3, false);
+for (const m of MIXES) {
+  assert(validMix(m), `${m.title} is malformed`);
+  const es = norm(pieces(m).filter((p) => p[4] === "es").map((p) => p[1]).join(" "));
+  for (const w of m.words) { // every word is heard at least twice: once explained, then again
+    const stem = norm(w[0]).replace(/^(el|la) /, "").replace(/(ar|o|a)$/, "");
+    assert(es.split(" ").filter((x) => x.startsWith(stem)).length > 1, `${m.title}: ${w[0]} is not repeated`);
+  }
+  for (const p of pieces(m)) assert.equal(/[а-яё]/i.test(p[1]), p[4] === "ru", `wrong language: ${p[1]}`);
+}
+assert(!validMix({ ...MIXES[0], lines: MIXES[0].lines.map((l) => ({ s: [["de", "x"]] })) }));
+assert(!validMix({ ...MIXES[0], quiz: [["q", ["a", "b"], 0, "not a word"], ["q", ["a", "b"], 0, "azul"]] }));
+assert.deepEqual(pieces({ lines: [{ s: [["en", "Hi"], ["es", "¡…!"], ["es", "mar"]] }] }).map((p) => p[1]), ["Hi", "mar"]);
+assert.equal(resume([{ ch: 1, step: "mix", at: 1 }], 6, ["listen"], () => false).step, "mix");
 console.log("ok");
